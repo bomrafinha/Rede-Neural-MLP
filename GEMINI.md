@@ -1,0 +1,21 @@
+# GEMINI.md — Antigravity & Gemini Workspace Instructions
+
+Este arquivo fornece diretrizes de contexto para o Google Antigravity e modelos da família Gemini operando no repositório `Rede-Neural-MLP`.
+
+## Contexto Operacional
+- **Linguagem**: Ruby 4.0.2 gerenciado via `rbenv` (`~/.rbenv/shims/ruby`).
+- **Paradigma**: Ruby Puro orientado a objetos, sem Rails, sem frameworks externos de Machine Learning.
+- **Domínio**: Rede Neural Multi-Layer Perceptron (MLP) para classificação binária de atletas da NBA (`Good` vs `Bad`).
+
+## Regras de Comportamento para o Agente
+1. **Zero External ML Dependencies**:
+   - Nunca sugira nem instale gems de aprendizado de máquina (`torch-rb`, `tensorflow`, `rumale`, etc.).
+   - Toda álgebra linear, funções de ativação, backpropagation e métricas devem ser implementadas usando arrays e matemática pura em Ruby.
+2. **Qualidade e Estilo Ruby**:
+   - Siga as convenções do Ruby Style Guide.
+   - Use snake_case para métodos e variáveis, CamelCase para classes e módulos.
+   - Escreva código legível, documentado e com tipagem conceitual clara através de testes unitários ou asserções.
+3. **Gerenciamento de Contexto e Skills**:
+   - Utilize as skills em `.agents/skills/` (`nba-data-pipeline`, `mlp-ruby-engine`, `model-evaluation-metrics`) ao propor ou implementar componentes correspondentes.
+4. **Respeito aos Dados**:
+   - Sempre respeite as regras de divisão estratificada e prevenção de vazamento de dados (`Tm == 'TOT'`).
