@@ -1,0 +1,464 @@
+<% content_for :title, "Painel de Controle — Rede Neural MLP NBA" %>
+
+<!-- Input oculto para armazenar a assinatura atual do File Observer -->
+<input type="hidden" id="current-signature" value="<%= @signature %>">
+
+<div class="space-y-8">
+  <!-- 1. CARDS DE MÉTRICAS PRINCIPAIS -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+    <!-- Card F1-Score (Destaque Principal) -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900/40 via-slate-900 to-slate-900 p-5 border border-indigo-500/30 shadow-xl shadow-indigo-500/10">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">F1-Score (Harmônico)</span>
+        <span class="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 text-lg">🎯</span>
+      </div>
+      <div class="mt-3 flex items-baseline space-x-2">
+        <span id="card-f1" class="text-3xl font-extrabold text-white">
+          <%= @metrics['f1_score'] ? sprintf('%.2f%%', @metrics['f1_score'] * 100.0) : '0.00%' %>
+        </span>
+        <span class="text-xs text-emerald-400 font-medium">Métrica Chave</span>
+      </div>
+      <p class="mt-1 text-xs text-slate-400">Equilíbrio em dados desbalanceados</p>
+    </div>
+
+    <!-- Card Acurácia -->
+    <div class="rounded-2xl bg-slate-900/70 p-5 border border-slate-800 shadow-lg">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Acurácia Global</span>
+        <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 text-lg">⚡</span>
+      </div>
+      <div class="mt-3 flex items-baseline space-x-2">
+        <span id="card-acc" class="text-3xl font-extrabold text-white">
+          <%= @metrics['accuracy'] ? sprintf('%.2f%%', @metrics['accuracy'] * 100.0) : '0.00%' %>
+        </span>
+      </div>
+      <p class="mt-1 text-xs text-slate-500">Total acertos / Amostras</p>
+    </div>
+
+    <!-- Card Precisão -->
+    <div class="rounded-2xl bg-slate-900/70 p-5 border border-slate-800 shadow-lg">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Precisão (Good)</span>
+        <span class="p-2 rounded-xl bg-violet-500/10 text-violet-400 text-lg">🔬</span>
+      </div>
+      <div class="mt-3 flex items-baseline space-x-2">
+        <span id="card-prec" class="text-3xl font-extrabold text-white">
+          <%= @metrics['precision'] ? sprintf('%.2f%%', @metrics['precision'] * 100.0) : '0.00%' %>
+        </span>
+      </div>
+      <p class="mt-1 text-xs text-slate-500">TP / (TP + FP)</p>
+    </div>
+
+    <!-- Card Recall -->
+    <div class="rounded-2xl bg-slate-900/70 p-5 border border-slate-800 shadow-lg">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Recall (Sensibilidade)</span>
+        <span class="p-2 rounded-xl bg-amber-500/10 text-amber-400 text-lg">📈</span>
+      </div>
+      <div class="mt-3 flex items-baseline space-x-2">
+        <span id="card-rec" class="text-3xl font-extrabold text-white">
+          <%= @metrics['recall'] ? sprintf('%.2f%%', @metrics['recall'] * 100.0) : '0.00%' %>
+        </span>
+      </div>
+      <p class="mt-1 text-xs text-slate-500">TP / (TP + FN) estrelas detectadas</p>
+    </div>
+
+    <!-- Card Total de Amostras -->
+    <div class="rounded-2xl bg-slate-900/70 p-5 border border-slate-800 shadow-lg">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Amostras de Teste</span>
+        <span class="p-2 rounded-xl bg-slate-800 text-slate-300 text-lg">👥</span>
+      </div>
+      <div class="mt-3 flex items-baseline space-x-2">
+        <span class="text-3xl font-extrabold text-white">
+          <%= @confusion_matrix['total'] || 0 %>
+        </span>
+        <span class="text-xs text-slate-500">(20% split)</span>
+      </div>
+      <p class="mt-1 text-xs text-slate-500">508 atletas únicos consolidados</p>
+    </div>
+  </div>
+
+  <!-- 2. SEÇÃO PRINCIPAL: MATRIZ DE CONFUSÃO + CALIBRAÇÃO DE LIMIAR -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Coluna Esquerda: Matriz de Confusão Visual -->
+    <div class="lg:col-span-6 rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center space-x-2">
+            <span>Matriz de Confusão</span>
+            <span id="cm-threshold-badge" class="px-2 py-0.5 text-xs rounded-md bg-indigo-500/20 text-indigo-300 font-mono">
+              Limiar: <%= @metrics['threshold'] ? sprintf('%.2f', @metrics['threshold']) : '0.50' %>
+            </span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Contagem manual de acertos e desvios por classe</p>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-mono">
+          N = <%= @confusion_matrix['total'] || 0 %>
+        </span>
+      </div>
+
+      <!-- Tabela da Matriz com Cores Semânticas Tailwind -->
+      <div class="mt-6">
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <!-- Cabeçalho Vazio -->
+          <div class="p-2"></div>
+          <div class="p-2 text-xs font-semibold text-indigo-400 uppercase tracking-wider bg-slate-800/50 rounded-lg">
+            Previsto: Good (1)
+          </div>
+          <div class="p-2 text-xs font-semibold text-slate-400 uppercase tracking-wider bg-slate-800/50 rounded-lg">
+            Previsto: Bad (0)
+          </div>
+
+          <!-- Linha 1: Real Good -->
+          <div class="flex items-center justify-center p-2 text-xs font-semibold text-indigo-400 uppercase tracking-wider bg-slate-800/50 rounded-lg">
+            Real: Good (1)
+          </div>
+          <!-- TP: Verdadeiro Positivo (Verde Esmeralda) -->
+          <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 transition-all hover:scale-105">
+            <span class="text-xs font-medium text-emerald-400 block">Verdadeiro Positivo (TP)</span>
+            <span id="val-tp" class="text-3xl font-extrabold text-emerald-300 block mt-1"><%= @confusion_matrix['tp'] || 0 %></span>
+            <span class="text-[10px] text-emerald-500">Estrelas Acertadas</span>
+          </div>
+          <!-- FN: Falso Negativo (Laranja Alerta) -->
+          <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30 transition-all hover:scale-105">
+            <span class="text-xs font-medium text-amber-400 block">Falso Negativo (FN)</span>
+            <span id="val-fn" class="text-3xl font-extrabold text-amber-300 block mt-1"><%= @confusion_matrix['fn'] || 0 %></span>
+            <span class="text-[10px] text-amber-500">Estrelas Perdidas</span>
+          </div>
+
+          <!-- Linha 2: Real Bad -->
+          <div class="flex items-center justify-center p-2 text-xs font-semibold text-slate-400 uppercase tracking-wider bg-slate-800/50 rounded-lg">
+            Real: Bad (0)
+          </div>
+          <!-- FP: Falso Positivo (Rosa / Vermelho) -->
+          <div class="p-4 rounded-2xl bg-rose-950/30 border border-rose-500/30 transition-all hover:scale-105">
+            <span class="text-xs font-medium text-rose-400 block">Falso Positivo (FP)</span>
+            <span id="val-fp" class="text-3xl font-extrabold text-rose-300 block mt-1"><%= @confusion_matrix['fp'] || 0 %></span>
+            <span class="text-[10px] text-rose-500">Alarmes Falsos</span>
+          </div>
+          <!-- TN: Verdadeiro Negativo (Azul Índigo) -->
+          <div class="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 transition-all hover:scale-105">
+            <span class="text-xs font-medium text-indigo-400 block">Verdadeiro Negativo (TN)</span>
+            <span id="val-tn" class="text-3xl font-extrabold text-indigo-300 block mt-1"><%= @confusion_matrix['tn'] || 0 %></span>
+            <span class="text-[10px] text-indigo-500">Padrão Acertado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna Direita: Calibração Dinâmica de Limiar (Threshold) -->
+    <div class="lg:col-span-6 rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-lg font-bold text-white">Sintonia Fina de Limiar (Threshold)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Ajuste interativo para maximizar a detecção da classe Good</p>
+        </div>
+        <button id="btn-reset-th" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition-colors">
+          Resetar (0.50)
+        </button>
+      </div>
+
+      <!-- Slider de Threshold -->
+      <div class="mt-6 space-y-4">
+        <div class="flex justify-between items-center">
+          <label for="threshold-slider" class="text-sm font-medium text-slate-300">
+            Limiar de Corte: <span id="slider-val" class="font-bold text-indigo-400 font-mono"><%= @metrics['threshold'] ? sprintf('%.2f', @metrics['threshold']) : '0.50' %></span>
+          </label>
+          <span class="text-xs text-slate-500">Variação: 0.05 a 0.95</span>
+        </div>
+
+        <input type="range" id="threshold-slider" min="0.05" max="0.95" step="0.05"
+               value="<%= @metrics['threshold'] || 0.50 %>"
+               class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+
+        <!-- Métricas Recalculadas em Tempo Real -->
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/60">
+          <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/50 text-center">
+            <span class="text-xs text-slate-400 block">F1-Score</span>
+            <span id="dyn-f1" class="text-xl font-bold text-indigo-300 font-mono mt-0.5 block">
+              <%= @metrics['f1_score'] ? sprintf('%.2f%%', @metrics['f1_score'] * 100.0) : '0.00%' %>
+            </span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/50 text-center">
+            <span class="text-xs text-slate-400 block">Precisão</span>
+            <span id="dyn-prec" class="text-xl font-bold text-violet-300 font-mono mt-0.5 block">
+              <%= @metrics['precision'] ? sprintf('%.2f%%', @metrics['precision'] * 100.0) : '0.00%' %>
+            </span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/50 text-center">
+            <span class="text-xs text-slate-400 block">Recall</span>
+            <span id="dyn-rec" class="text-xl font-bold text-amber-300 font-mono mt-0.5 block">
+              <%= @metrics['recall'] ? sprintf('%.2f%%', @metrics['recall'] * 100.0) : '0.00%' %>
+            </span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-300">
+          💡 <strong>Por que o threshold importa?</strong> Reduzir o limiar (ex: 0.35) aumenta o Recall para detectar todas as estrelas da NBA, aceitando pequenos falsos positivos. Aumentá-lo torna o modelo mais rigoroso.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CURVAS DE APRENDIZADO (GRÁFICO SVG VETORIAL) -->
+  <div class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+      <div>
+        <h2 class="text-lg font-bold text-white">Curvas de Aprendizado e Convergência</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Evolução da função de perda (Train Loss vs Val Loss) ao longo das épocas</p>
+      </div>
+      <div class="flex items-center space-x-4 text-xs font-medium">
+        <div class="flex items-center space-x-1.5">
+          <span class="w-3 h-3 rounded-full bg-indigo-500 inline-block"></span>
+          <span class="text-slate-300">Train Loss</span>
+        </div>
+        <div class="flex items-center space-x-1.5">
+          <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+          <span class="text-slate-300">Val Loss</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gráfico SVG Vetorial Responsivo -->
+    <div class="mt-6">
+      <% if @history.any? %>
+        <%
+          max_loss = [@history.map { |h| [h[:train_loss], h[:val_loss]].max }.max || 1.0, 0.1].max
+          epochs_count = @history.size
+          svg_w = 900
+          svg_h = 240
+          pad = 30
+
+          train_points = @history.map.with_index do |h, i|
+            x = pad + (i.to_f / [epochs_count - 1, 1].max) * (svg_w - 2 * pad)
+            y = (svg_h - pad) - (h[:train_loss] / max_loss) * (svg_h - 2 * pad)
+            "#{x.round(1)},#{y.round(1)}"
+          end.join(' ')
+
+          val_points = @history.map.with_index do |h, i|
+            x = pad + (i.to_f / [epochs_count - 1, 1].max) * (svg_w - 2 * pad)
+            y = (svg_h - pad) - (h[:val_loss] / max_loss) * (svg_h - 2 * pad)
+            "#{x.round(1)},#{y.round(1)}"
+          end.join(' ')
+        %>
+
+        <svg viewBox="0 0 <%= svg_w %> <%= svg_h %>" class="w-full h-64 overflow-visible">
+          <!-- Linhas de Grade de Fundo -->
+          <% 4.times do |g| %>
+            <% gy = pad + (g * (svg_h - 2 * pad) / 3.0) %>
+            <line x1="<%= pad %>" y1="<%= gy %>" x2="<%= svg_w - pad %>" y2="<%= gy %>" stroke="#1e293b" stroke-dasharray="4 4" stroke-width="1" />
+          <% end %>
+
+          <!-- Curva Train Loss (Índigo) -->
+          <polyline fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="<%= train_points %>" />
+
+          <!-- Curva Val Loss (Esmeralda) -->
+          <polyline fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="<%= val_points %>" />
+
+          <!-- Eixo Base -->
+          <line x1="<%= pad %>" y1="<%= svg_h - pad %>" x2="<%= svg_w - pad %>" y2="<%= svg_h - pad %>" stroke="#334155" stroke-width="1.5" />
+        </svg>
+
+        <div class="flex justify-between items-center text-xs text-slate-500 mt-2 px-6 font-mono">
+          <span>Época 1 (Perda inicial: <%= sprintf('%.4f', @history.first[:train_loss]) %>)</span>
+          <span>Época <%= @history.last[:epoch] %> (Perda final: <%= sprintf('%.5f', @history.last[:train_loss]) %>)</span>
+        </div>
+      <% else %>
+        <div class="py-12 text-center text-slate-500">Nenhum histórico disponível. Execute um treinamento.</div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- 4. EXPLORAÇÃO DE JOGADORES PREVISTOS -->
+  <div class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-800 gap-4">
+      <div>
+        <h2 class="text-lg font-bold text-white">Exploração de Atletas (Conjunto de Teste)</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Auditoria individual com probabilidade contínua gerada pela rede</p>
+      </div>
+
+      <!-- Filtros Rápidos -->
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <% [
+          ['all', 'Todos'],
+          ['tp', 'Verdadeiros Positivos (TP)'],
+          ['fp', 'Falsos Positivos (FP)'],
+          ['fn', 'Falsos Negativos (FN)'],
+          ['good', 'Real Good'],
+          ['bad', 'Real Bad']
+        ].each do |f_key, f_label| %>
+          <a href="/?filter=<%= f_key %>"
+             class="px-3 py-1 rounded-xl transition-all <%= @filter == f_key ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-800 text-slate-300 hover:bg-slate-700' %>">
+            <%= f_label %>
+          </a>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Tabela de Jogadores -->
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="text-xs uppercase text-slate-400 border-b border-slate-800 font-semibold">
+            <th class="py-3 px-3">Jogador</th>
+            <th class="py-3 px-3">Time</th>
+            <th class="py-3 px-3">Pos</th>
+            <th class="py-3 px-3">PTS</th>
+            <th class="py-3 px-3">MP</th>
+            <th class="py-3 px-3">Real</th>
+            <th class="py-3 px-3">Probabilidade</th>
+            <th class="py-3 px-3">Predito</th>
+            <th class="py-3 px-3">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60 font-mono text-xs">
+          <% @players.first(30).each do |p| %>
+            <tr class="hover:bg-slate-800/40 transition-colors <%= p[:real_performance] == 'Good' ? 'bg-indigo-950/20' : '' %>">
+              <td class="py-2.5 px-3 font-sans font-semibold text-white flex items-center space-x-2">
+                <% if p[:real_performance] == 'Good' %>
+                  <span class="text-amber-400">⭐</span>
+                <% end %>
+                <span><%= p[:player] %></span>
+              </td>
+              <td class="py-2.5 px-3 text-slate-300"><%= p[:team] %></td>
+              <td class="py-2.5 px-3 text-slate-300"><%= p[:pos] %></td>
+              <td class="py-2.5 px-3 text-slate-300"><%= p[:pts] %></td>
+              <td class="py-2.5 px-3 text-slate-300"><%= p[:mp] %></td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold <%= p[:real_performance] == 'Good' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400' %>">
+                  <%= p[:real_performance] %>
+                </span>
+              </td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center space-x-2">
+                  <div class="w-16 bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-indigo-500 h-1.5 rounded-full" style="width: <%= (p[:predicted_prob] * 100).round %>%"></div>
+                  </div>
+                  <span class="font-bold text-white"><%= (p[:predicted_prob] * 100).round(1) %>%</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold <%= p[:predicted_class] == 'Good' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'bg-slate-800 text-slate-400' %>">
+                  <%= p[:predicted_class] %>
+                </span>
+              </td>
+              <td class="py-2.5 px-3">
+                <% if p[:correct] %>
+                  <span class="text-emerald-400 font-bold">✓ Acerto</span>
+                <% else %>
+                  <span class="text-rose-400 font-bold">✗ Desvio</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <% if @players.size > 30 %>
+        <p class="text-xs text-slate-500 text-center mt-4">Exibindo os primeiros 30 de <%= @players.size %> atletas filtrados.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- 5. TERMINAL DE LOGS DE EXECUÇÃO -->
+  <div class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div class="flex items-center space-x-2">
+        <span class="text-xs">📜</span>
+        <h2 class="text-sm font-bold text-white">Log de Execução em Tempo Real (output/execution.log)</h2>
+      </div>
+      <span class="text-[10px] text-slate-500 font-mono">Últimas 50 entradas</span>
+    </div>
+
+    <div class="mt-4 p-4 rounded-2xl bg-black/60 border border-slate-800/80 font-mono text-xs text-slate-300 max-h-56 overflow-y-auto space-y-1">
+      <% @logs.each do |line| %>
+        <div class="leading-relaxed <%= line.include?('ERROR') ? 'text-rose-400 font-bold' : (line.include?('WARN') ? 'text-amber-400' : 'text-slate-300') %>">
+          <%= line %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT DO FILE OBSERVER E THRESHOLD SLIDER -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. FILE OBSERVER: Polling de mtime/checksum em /status a cada 2.5s
+    const signatureInput = document.getElementById('current-signature');
+    let currentSignature = signatureInput ? signatureInput.value : '';
+    const observerBadge = document.getElementById('observer-badge');
+    const toast = document.getElementById('reactive-toast');
+
+    setInterval(async () => {
+      try {
+        const response = await fetch(`/status?signature=${encodeURIComponent(currentSignature)}`);
+        if (!response.ok) return;
+
+        const data = await response.json();
+        if (data.changed) {
+          // Exibe o Toast Reativo
+          if (toast) {
+            toast.classList.remove('hidden');
+          }
+          currentSignature = data.signature;
+          // Recarrega a página automaticamente para reatividade completa
+          setTimeout(() => {
+            window.location.reload();
+          }, 1200);
+        }
+      } catch (err) {
+        console.warn('File Observer status check falhou:', err);
+      }
+    }, 2500);
+
+    // 2. SLIDER DINÂMICO DE THRESHOLD
+    const slider = document.getElementById('threshold-slider');
+    const sliderVal = document.getElementById('slider-val');
+    const btnReset = document.getElementById('btn-reset-th');
+
+    const dynF1   = document.getElementById('dyn-f1');
+    const dynPrec = document.getElementById('dyn-prec');
+    const dynRec  = document.getElementById('dyn-rec');
+
+    const valTp = document.getElementById('val-tp');
+    const valFp = document.getElementById('val-fp');
+    const valTn = document.getElementById('val-tn');
+    const valFn = document.getElementById('val-fn');
+    const cmBadge = document.getElementById('cm-threshold-badge');
+
+    async function updateThreshold(th) {
+      if (sliderVal) sliderVal.textContent = parseFloat(th).toFixed(2);
+      if (cmBadge) cmBadge.textContent = `Limiar: ${parseFloat(th).toFixed(2)}`;
+
+      try {
+        const res = await fetch(`/recalculate_threshold?threshold=${th}`);
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (dynF1)   dynF1.textContent   = `${data.f1_score}%`;
+        if (dynPrec) dynPrec.textContent = `${data.precision}%`;
+        if (dynRec)  dynRec.textContent  = `${data.recall}%`;
+
+        if (valTp) valTp.textContent = data.tp;
+        if (valFp) valFp.textContent = data.fp;
+        if (valTn) valTn.textContent = data.tn;
+        if (valFn) valFn.textContent = data.fn;
+      } catch (e) {
+        console.error('Erro ao recalcular threshold:', e);
+      }
+    }
+
+    if (slider) {
+      slider.addEventListener('input', (e) => {
+        updateThreshold(e.target.value);
+      });
+    }
+
+    if (btnReset) {
+      btnReset.addEventListener('click', () => {
+        if (slider) slider.value = 0.50;
+        updateThreshold(0.50);
+      });
+    }
+  });
+</script>

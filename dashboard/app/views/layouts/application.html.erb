@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="utf-8">
+    <title><%= content_for(:title) || "MLP Neural Network — NBA Performance Dashboard" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      @keyframes pulse-subtle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+      }
+      .animate-pulse-subtle {
+        animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+    <!-- Navbar Premium -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/80 border-b border-slate-800/80 shadow-2xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 p-0.5 shadow-lg shadow-indigo-500/25 flex items-center justify-center">
+            <span class="text-xl">🏀</span>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2.5">
+              <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+                Rede Neural MLP
+              </h1>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                Ruby Puro
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">Classificação Supervisionada de Atletas da NBA (UCS)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <!-- Status do File Observer -->
+          <div id="observer-badge" class="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span id="observer-text" class="font-medium">File Observer Ativo</span>
+          </div>
+
+          <!-- Toast de Notificação Reativa -->
+          <div id="reactive-toast" class="hidden fixed bottom-6 right-6 z-50 flex items-center space-x-3 px-5 py-3 rounded-2xl bg-emerald-500/90 text-white shadow-2xl shadow-emerald-500/30 border border-emerald-400/40 backdrop-blur-md transition-all duration-300">
+            <span class="text-xl">⚡</span>
+            <div>
+              <p class="text-sm font-bold">Novos Resultados Detectados!</p>
+              <p class="text-xs text-emerald-100">A tela foi sincronizada reativamente em tempo real.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-slate-800/60 py-8 text-center text-xs text-slate-500">
+      <p>Rede Neural Perceptron Multicamadas (Ruby Puro Standard Library) • Projeto UCS</p>
+      <p class="mt-1">Autores: Izabelle Machado Bof • João Pedro Corso de Oliveira • Rafael Rossa</p>
+    </footer>
+  </body>
+</html>
