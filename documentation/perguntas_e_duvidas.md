@@ -66,32 +66,9 @@ Você pode responder diretamente no chat ou preencher as respostas neste própri
 
 ---
 
-## 📊 3. Visualizações e Interface de Usuário
+> [!NOTE]
+> **Perguntas Respondidas e Incorporadas ao Projeto:**
+> - **Visualizações (3.1)**: Definido que o histórico de treinamento será exportado em CSV para plotagem externa. Após a conclusão de 100% da parte funcional, será desenvolvida uma interface visual em pasta dedicada.
+> - **Integrantes do Grupo (4.1)**: Izabelle Machado Bof, João Pedro Corso de Oliveira, Rafael Rossa.
+> - **Formato de Entrega (4.2)**: Serão elaborados tanto o relatório completo em Markdown (`documentation/relatorio_final.md`) quanto o roteiro em tópicos para apresentação de slides (`documentation/roteiro_apresentacao_slides.md`).
 
-### Pergunta 3.1: Formato dos Gráficos e Visualizações
-- **Contexto**: A foto do quadro em sala de aula permite o uso de bibliotecas para gerar gráficos e matriz de confusão (como `matplotlib` em Python). Como estamos desenvolvendo em **Ruby puro sem gems pesadas**, temos algumas alternativas elegantes.
-- **Opções**:
-  - [ ] **Opção A (Recomendada)**: Implementar visualizações textuais ricas em formato ASCII no terminal (curva de perda e tabela da matriz de confusão) **E** gerar um arquivo HTML leve independente com gráficos vetoriais em SVG (abrível em qualquer navegador para apresentação).
-  - [ ] **Opção B**: Apenas saída formatada no terminal (ASCII / tabelas).
-  - [ ] **Opção C**: Exportar os históricos em CSV para plotar externamente caso necessário.
-- **Sua Resposta / Comentário**:
-
----
-
-## 🎓 4. Entrega Acadêmica e Organização
-
-### Pergunta 4.1: Quem são os integrantes do grupo?
-- **Contexto**: O trabalho pode ser feito em grupos de até 3 participantes e requer a entrega de um relatório e apresentação oral.
-- **Nomes e Matrículas dos Integrantes** (para incluirmos no cabeçalho do código, documentação e relatório):
-  1. *Integrante 1*:
-  2. *Integrante 2*:
-  3. *Integrante 3*:
-
----
-
-### Pergunta 4.2: Formato preferido para o Relatório Descritivo Final
-- **Contexto**: O enunciado exige a entrega de um relatório descritivo abordando os 5 itens: (1) Preparação dos dados, (2) Implementação do modelo, (3) Treinamento, (4) Avaliação e ajuste, (5) Interpretação e conclusão.
-- **Opções**:
-  - [ ] **Opção A (Recomendada)**: Documento completo e diagramado em Markdown em `documentation/relatorio_final.md` (fácil de converter para PDF ou copiar para Word/Google Docs).
-  - [ ] **Opção B**: Além do Markdown, fornecer roteiro em tópicos pronto para apresentação de slides.
-- **Sua Resposta / Comentário**:

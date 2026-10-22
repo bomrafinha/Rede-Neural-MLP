@@ -3,9 +3,12 @@
 Este arquivo define o contexto e as regras para o GitHub Copilot e assistentes integrados no VS Code.
 
 ## Contexto do Projeto
+- **Autores**: Izabelle Machado Bof, João Pedro Corso de Oliveira, Rafael Rossa (UCS).
 - **Linguagem**: Ruby puro (Standard Library apenas). Sem Ruby on Rails.
+- **Ambientes**: Linux (Kubuntu 26.04, Fedora 44 com rbenv) e Windows 10/11.
 - **Objetivo**: Implementação manual de uma Rede Neural Multi-Layer Perceptron (MLP) para classificar o desempenho de atletas da NBA a partir de estatísticas de jogo (`dataset.csv`).
 - **Restrição Primária**: Proibido o uso de bibliotecas/gems de Machine Learning prontas (ex: `scikit-learn`, `torch-rb`, `tensorflow`, `rumale`).
+- **Visualização**: Gravar históricos de perda e métricas em CSV; interface visual será feita em pasta dedicada após 100% da parte funcional concluída.
 
 ## Recomendações de Código
 1. Toda lógica de rede neural (Forward, Backpropagation, Gradient Descent, Cálculo de Perda) deve ser implementada em Ruby puro.

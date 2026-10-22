@@ -4,6 +4,7 @@
   <img src="https://img.shields.io/badge/Ruby-4.0.2%2B-red.svg?style=for-the-badge&logo=ruby&logoColor=white" alt="Ruby" />
   <img src="https://img.shields.io/badge/ML%20do%20Zero-Sem%20Bibliotecas-blue.svg?style=for-the-badge" alt="From Scratch" />
   <img src="https://img.shields.io/badge/Arquitetura-MLP%20(Backprop)-darkgreen.svg?style=for-the-badge" alt="MLP" />
+  <img src="https://img.shields.io/badge/OS-Kubuntu%20|%20Fedora%20|%20Windows-blueviolet.svg?style=for-the-badge" alt="Multiplataforma" />
   <img src="https://img.shields.io/badge/Dataset-NBA%20Player%20Stats-orange.svg?style=for-the-badge" alt="NBA" />
   <img src="https://img.shields.io/badge/Acad%C3%AAmico-UCS-purple.svg?style=for-the-badge" alt="UCS" />
 </p>
@@ -39,6 +40,8 @@ O modelo tem a missão de prever se um jogador de basquete da NBA pertence à ca
 - 🚫 **Zero Dependências Externas de ML**: Respeito estrito aos requisitos acadêmicos da Universidade de Caxias do Sul (UCS) e orientações do professor.
 - 🛡️ **Integridade e Prevenção de Data Leakage**: Tratamento cuidadoso de transferências de atletas no meio da temporada (`Tm == 'TOT'`), impedindo que o mesmo jogador apareça duplicado em treino e teste.
 - ⚖️ **Estratégia para Desbalanceamento Crítico**: Tratamento da proporção assimétrica (~8,3% de positivos) através de **divisão estratificada** e calibração de **limiar de decisão (threshold tuning)**.
+- 💻 **Suporte Multiplataforma**: Compatível e testado para **Linux (Kubuntu 26.04, Fedora 44)** com `rbenv` e **Windows (10 e 11)** nativo ou via WSL2.
+- 📊 **Exportação CSV & Interface Visual Dedicada**: Históricos de perdas e métricas salvos em CSV para fácil plotagem externa; após 100% da parte funcional concluída, uma interface visual dedicada será desenvolvida em pasta separada.
 - 🤖 **Pronto para IA e Pair Programming**: Estruturado com regras, skills e instruções compatíveis nativamente com **Antigravity** e **VS Code** (GitHub Copilot, Cursor, etc.).
 
 ---
@@ -140,9 +143,9 @@ Rede-Neural-MLP/
 
 ## 🚀 Guia Rápido de Instalação e Execução
 
-### Pré-requisitos
-- **Linux** (ou macOS / WSL2)
-- **Ruby 4.0+** instalado via `rbenv` (já presente e configurado na máquina)
+### Pré-requisitos e Instalação Multiplataforma
+O projeto roda em **Linux (Kubuntu 26.04, Fedora 44)** e **Windows (10 e 11)**.  
+👉 **Veja o passo a passo completo no guia:** **[`documentation/guia_instalacao_e_execucao.md`](documentation/guia_instalacao_e_execucao.md)**.
 
 ### 1. Verificar o Ambiente
 ```bash
@@ -229,7 +232,17 @@ Nele estão detalhadas as 10 fases do projeto, fórmulas matemáticas, critério
 
 ---
 
-## 📄 Licença e Autoria
+## 👥 Autoria e Contexto Acadêmico
 
-Este projeto está sob a licença [MIT](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/LICENSE).  
-Desenvolvido para fins acadêmicos na **Universidade de Caxias do Sul (UCS)**.
+Desenvolvido para fins acadêmicos na disciplina de Inteligência Artificial / Redes Neurais da **Universidade de Caxias do Sul (UCS)**.
+
+### Integrantes do Grupo:
+- **Izabelle Machado Bof**
+- **João Pedro Corso de Oliveira**
+- **Rafael Rossa**
+
+---
+
+## 📄 Licença
+
+Este projeto está sob a licença [MIT](LICENSE).

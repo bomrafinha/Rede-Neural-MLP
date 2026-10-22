@@ -3,9 +3,12 @@
 Este arquivo fornece diretrizes de contexto para o Google Antigravity e modelos da família Gemini operando no repositório `Rede-Neural-MLP`.
 
 ## Contexto Operacional
-- **Linguagem**: Ruby 4.0.2 gerenciado via `rbenv` (`~/.rbenv/shims/ruby`).
+- **Projeto**: Rede Neural MLP (Ruby Puro) — Previsão de Desempenho de Jogadores da NBA.
+- **Integrantes**: Izabelle Machado Bof, João Pedro Corso de Oliveira, Rafael Rossa (UCS).
+- **Linguagem e Ambientes**: Ruby 4.0.2 gerenciado via `rbenv` (`~/.rbenv/shims/ruby`) no Linux (Kubuntu 26.04, Fedora 44) e compatível com Windows 10/11.
 - **Paradigma**: Ruby Puro orientado a objetos, sem Rails, sem frameworks externos de Machine Learning.
 - **Domínio**: Rede Neural Multi-Layer Perceptron (MLP) para classificação binária de atletas da NBA (`Good` vs `Bad`).
+- **Visualização**: Exportação em CSV dos dados de treino; interface gráfica separada em pasta dedicada após 100% da parte funcional concluída.
 
 ## Regras de Comportamento para o Agente
 1. **Zero External ML Dependencies**:

@@ -7,9 +7,12 @@ Este documento define os princípios, padrões arquiteturais e restrições oper
 ## 1. Visão Geral do Projeto
 
 - **Nome do Projeto**: Rede Neural MLP em Ruby Puro — Previsão de Desempenho de Jogadores da NBA.
+- **Autoria / Integrantes**: Izabelle Machado Bof, João Pedro Corso de Oliveira, Rafael Rossa.
+- **Instituição**: Universidade de Caxias do Sul (UCS).
 - **Objetivo**: Implementar uma rede neural perceptron multicamada (Multi-Layer Perceptron - MLP) **do zero absoluto**, utilizando **exclusivamente Ruby puro** (Standard Library), sem o auxílio de bibliotecas ou frameworks externos de Machine Learning.
 - **Problema de Negócio**: Classificação supervisionada binária de jogadores de basquete da NBA em categorias de desempenho: `Good` (alta performance / elite) vs `Bad` (desempenho padrão / banco / rotação curta).
-- **Ambiente de Execução**: Linux com Ruby gerenciado via `rbenv` (Ruby versão 4.0.2+).
+- **Ambientes Alvo**: Linux (Kubuntu 26.04, Fedora 44 com `rbenv`) e Windows (10/11 nativo ou WSL2). Consulte [`documentation/guia_instalacao_e_execucao.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/guia_instalacao_e_execucao.md).
+- **Pós-Processamento e Visual**: Histórico exportado em CSV para gráficos; interface visual dedicada a ser implementada em pasta separada após 100% da parte funcional concluída.
 
 ---
 

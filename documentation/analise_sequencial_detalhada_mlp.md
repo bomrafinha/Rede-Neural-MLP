@@ -2,7 +2,13 @@
 
 **Projeto**: Previsão de Desempenho de Atletas da NBA via Perceptron Multicamadas (MLP)  
 **Instituição**: Universidade de Caxias do Sul (UCS)  
+**Integrantes do Grupo**:
+- Izabelle Machado Bof
+- João Pedro Corso de Oliveira
+- Rafael Rossa  
 **Tecnologia**: Ruby Puro (Standard Library — Ruby 4.0.2 via rbenv)  
+**Ambientes Alvo**: Linux (Kubuntu 26.04, Fedora 44) e Windows (10 e 11)  
+*Consulte o guia completo de instalação em*: [`documentation/guia_instalacao_e_execucao.md`](guia_instalacao_e_execucao.md)  
 **Restrição Mandatória**: Implementação manual de ponta a ponta sem frameworks ou bibliotecas externas de Machine Learning.
 
 ---
@@ -385,24 +391,28 @@ flowchart TD
 
 ### FASE 10: Visualização, Relatório Acadêmico e Apresentação
 
-#### Micro-Etapa 10.1: Visualizador ASCII de Métricas e Curvas no Terminal
-- **Descrição**: Implementar um módulo em Ruby que desenha no console:
-  - Tabela formatada da Matriz de Confusão;
-  - Gráfico de dispersão/evolução da perda ao longo das épocas utilizando caracteres ASCII (`*`, `#`, `|`).
-- **Critério de Aceitação**: Saída visual de alta qualidade no terminal sem necessitar de bibliotecas gráficas.
+#### Micro-Etapa 10.1: Exportação de Histórico de Treinamento em CSV
+- **Descrição**: Gravar o progresso de cada época (época, perda de treino, perda de validação, acurácia de treino, acurácia de validação) em um arquivo estruturado `output/historico_treinamento.csv`. Isso permite carregar e plotar os dados externamente de maneira descomplicada e independente.
+- **Critério de Aceitação**: Arquivo CSV gerado a cada ciclo de treino completo com formato tabular consistente.
 
-#### Micro-Etapa 10.2: Gerador Opcional de Dashboard HTML/SVG Leve
-- **Descrição**: Exportar um arquivo HTML estático independente (`documentation/resultado_treinamento.html`) contendo gráficos SVG vetoriais gerados por código Ruby (Curva de Loss, Curva ROC/PR e Matriz de Confusão).
-- **Critério de Aceitação**: Arquivo HTML visualizável em qualquer navegador sem internet nem CDNs pesadas.
+#### Micro-Etapa 10.2: Interface Visual Separada (Fase Pós-100% Funcional)
+- **Descrição**: Conforme acordado, após o núcleo funcional da MLP e todo o pipeline matemático estar 100% implementado, testado e validado, será desenvolvida uma interface visual dedicada em uma pasta separada dentro do projeto (ex: `frontend/` ou `web/`), mantendo o núcleo da rede neural desacoplado e limpo.
+- **Critério de Aceitação**: Diretório dedicado e independente para a camada visual sem misturar com o motor matemático de `lib/`.
 
-#### Micro-Etapa 10.3: Estruturação do Relatório Descritivo Final
-- **Descrição**: Redigir o documento de entrega contendo os 5 itens exigidos pelo professor na especificação:
+#### Micro-Etapa 10.3: Relatório Descritivo Final em Markdown (`relatorio_final.md`)
+- **Descrição**: Redigir o documento de entrega acadêmica contendo os 5 itens exigidos pelo professor na especificação:
   1. Preparação e Pré-processamento dos Dados;
   2. Implementação do Modelo MLP;
   3. Treinamento e Curvas de Convergência;
   4. Avaliação e Ajuste de Hiperparâmetros (Matriz de Confusão, Acurácia, Precisão, Recall, F1);
   5. Interpretação, Importância das Variáveis e Conclusão.
+- **Localização**: `documentation/relatorio_final.md` (diagramado em Markdown para fácil conversão em PDF ou Word).
 - **Critério de Aceitação**: Relatório completo cobrindo todos os critérios de avaliação da disciplina.
+
+#### Micro-Etapa 10.4: Roteiro para Apresentação Oral de Slides (`roteiro_apresentacao_slides.md`)
+- **Descrição**: Elaborar um documento com o roteiro estruturado em tópicos e minutos para orientar os integrantes (Izabelle, João Pedro e Rafael) durante a apresentação oral em aula.
+- **Localização**: `documentation/roteiro_apresentacao_slides.md`.
+- **Critério de Aceitação**: Guia slide-a-slide com pontos-chave, gráficos de apoio e divisão de falas.
 
 ---
 
