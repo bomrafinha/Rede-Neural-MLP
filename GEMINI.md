@@ -26,3 +26,11 @@ Este arquivo fornece diretrizes de contexto para o Google Antigravity e modelos 
    - Utilize as skills em `.agents/skills/` (`nba-data-pipeline`, `mlp-ruby-engine`, `model-evaluation-metrics`) ao propor ou implementar componentes correspondentes.
 4. **Respeito aos Dados**:
    - Sempre respeite as regras de divisão estratificada e prevenção de vazamento de dados (`Tm == 'TOT'`).
+5. **Rigor e Corretude "Nível NASA"**:
+   - Desenvolva com assertividade matemática cirúrgica, programação defensiva (`safe_exp`, `safe_log`, `assert_finite!`), controle total de sementes (`seed`) e validação de gradientes via *Gradient Checking*.
+6. **Código Didático e Autodescritivo**:
+   - Documente fartamente classes e métodos com explicações conceituais e fórmulas matemáticas para que pessoas sem vivência em Ruby entendam facilmente cada linha.
+7. **Controle de Checklist**:
+   - Atualize continuamente o arquivo [`documentation/checklist_tarefas_implementacao.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/checklist_tarefas_implementacao.md) marcando cada micro-tarefa concluída (`- [x]`), preservando integralmente o histórico de tarefas (nunca deletar itens).
+8. **Tratamento Robusto de Exceções e Logs de Execução**:
+   - Modele erros com hierarquia customizada (`MLPEngine::Error`, `DataValidationError`, etc.) e utilize o `Logger` padrão do Ruby com níveis de severidade (`INFO`, `WARN`, `ERROR`, `FATAL`) para registrar o progresso operacional completo da execução e diagnóstico de falhas em `output/execution.log` e no console.

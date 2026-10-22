@@ -226,10 +226,9 @@ O repositório foi construído para máxima ergonomia ao programar em par com as
 
 ## 📚 Documentação e Planejamento
 
-Para consultar o plano sequencial micro-discriminado de implementação, consulte o documento:
-👉 **[`documentation/analise_sequencial_detalhada_mlp.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/analise_sequencial_detalhada_mlp.md)**
-
-Nele estão detalhadas as 10 fases do projeto, fórmulas matemáticas, critérios de aceitação e os passos para a apresentação acadêmica final.
+- 👉 **[`documentation/analise_sequencial_detalhada_mlp.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/analise_sequencial_detalhada_mlp.md)**: Detalhamento teórico das fases, fórmulas matemáticas e critérios de aceitação.
+- 👉 **[`documentation/checklist_tarefas_implementacao.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/checklist_tarefas_implementacao.md)**: Checklist atômico de acompanhamento das micro-tarefas (marcado progressivamente pelo agente até a conclusão total).
+- 👉 **[`documentation/guia_instalacao_e_execucao.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/guia_instalacao_e_execucao.md)**: Guia completo para instalação do Ruby (Kubuntu, Fedora, Windows) e execução dos scripts.
 
 ---
 
