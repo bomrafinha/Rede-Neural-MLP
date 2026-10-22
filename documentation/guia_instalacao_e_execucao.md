@@ -1,6 +1,6 @@
 # 🛠️ Guia de Instalação, Configuração do Ruby e Execução do Projeto
 
-Este guia detalha o passo a passo completo para configurar o ambiente de desenvolvimento em diferentes sistemas operacionais (**Kubuntu 26.04**, **Fedora 44**, **Windows 10** e **Windows 11**) utilizando Ruby puro e o gerenciador de versões `rbenv`, além de orientações para clonar e rodar o projeto.
+Este guia detalha o passo a passo completo para configurar o ambiente de desenvolvimento em diferentes sistemas operacionais (**Kubuntu 26.04**, **Fedora 44**, **Windows 10** e **Windows 11**) utilizando Ruby e o gerenciador de versões `rbenv`, além de orientações para clonar e rodar o projeto.
 
 ---
 
@@ -150,7 +150,7 @@ rbenv local 4.0.2
 ```
 
 ### Passo 5.2: Auditar e Inspecionar o Dataset da NBA
-Execute o comando em Ruby puro para verificar os dados:
+Execute o comando em Ruby para verificar os dados:
 ```bash
 ruby -r csv -e '
 rows = CSV.read("documentation/dataset.csv", headers: true)

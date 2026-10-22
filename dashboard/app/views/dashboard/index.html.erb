@@ -5,7 +5,7 @@
 
 <div class="space-y-8">
   <!-- 1. CARDS DE MÉTRICAS PRINCIPAIS -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+  <div id="block-metrics-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 transition-all duration-300">
     <!-- Card F1-Score (Destaque Principal) -->
     <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900/40 via-slate-900 to-slate-900 p-5 border border-indigo-500/30 shadow-xl shadow-indigo-500/10">
       <div class="flex items-center justify-between">
@@ -70,7 +70,7 @@
         <span class="p-2 rounded-xl bg-slate-800 text-slate-300 text-lg">👥</span>
       </div>
       <div class="mt-3 flex items-baseline space-x-2">
-        <span class="text-3xl font-extrabold text-white">
+        <span id="card-total" class="text-3xl font-extrabold text-white">
           <%= @confusion_matrix['total'] || 0 %>
         </span>
         <span class="text-xs text-slate-500">(20% split)</span>
@@ -79,10 +79,10 @@
     </div>
   </div>
 
-  <!-- 2. SEÇÃO PRINCIPAL: MATRIZ DE CONFUSÃO + CALIBRAÇÃO DE LIMIAR -->
+  <!-- 2. SEÇÃO: MATRIZ DE CONFUSÃO + CALIBRAÇÃO DE LIMIAR -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-    <!-- Coluna Esquerda: Matriz de Confusão Visual -->
-    <div class="lg:col-span-6 rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+    <!-- Bloco Matriz de Confusão Visual -->
+    <div id="block-confusion-matrix" class="lg:col-span-6 rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm transition-all duration-300">
       <div class="flex items-center justify-between pb-4 border-b border-slate-800">
         <div>
           <h2 class="text-lg font-bold text-white flex items-center space-x-2">
@@ -147,14 +147,14 @@
       </div>
     </div>
 
-    <!-- Coluna Direita: Calibração Dinâmica de Limiar (Threshold) -->
-    <div class="lg:col-span-6 rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+    <!-- Bloco Calibração Dinâmica de Limiar (Threshold) -->
+    <div id="block-threshold-tuner" class="lg:col-span-6 rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm transition-all duration-300">
       <div class="flex items-center justify-between pb-4 border-b border-slate-800">
         <div>
           <h2 class="text-lg font-bold text-white">Sintonia Fina de Limiar (Threshold)</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Ajuste interativo para maximizar a detecção da classe Good</p>
+          <p class="text-xs text-slate-400 mt-0.5">Ajuste localizado sem refresh da tela</p>
         </div>
-        <button id="btn-reset-th" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition-colors">
+        <button id="btn-reset-th" type="button" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition-colors">
           Resetar (0.50)
         </button>
       </div>
@@ -195,14 +195,14 @@
         </div>
 
         <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-300">
-          💡 <strong>Por que o threshold importa?</strong> Reduzir o limiar (ex: 0.35) aumenta o Recall para detectar todas as estrelas da NBA, aceitando pequenos falsos positivos. Aumentá-lo torna o modelo mais rigoroso.
+          💡 <strong>Por que o threshold importa?</strong> Reduzir o limiar (ex: 0.35) aumenta o Recall para detectar todas as estrelas da NBA, aceitando pequenos alarmes falsos. Aumentá-lo torna o modelo mais rigoroso.
         </div>
       </div>
     </div>
   </div>
 
   <!-- 3. CURVAS DE APRENDIZADO (GRÁFICO SVG VETORIAL) -->
-  <div class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+  <div id="block-learning-curves" class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm transition-all duration-300">
     <div class="flex items-center justify-between pb-4 border-b border-slate-800">
       <div>
         <h2 class="text-lg font-bold text-white">Curvas de Aprendizado e Convergência</h2>
@@ -221,7 +221,7 @@
     </div>
 
     <!-- Gráfico SVG Vetorial Responsivo -->
-    <div class="mt-6">
+    <div id="svg-chart-container" class="mt-6">
       <% if @history.any? %>
         <%
           max_loss = [@history.map { |h| [h[:train_loss], h[:val_loss]].max }.max || 1.0, 0.1].max
@@ -270,36 +270,51 @@
     </div>
   </div>
 
-  <!-- 4. EXPLORAÇÃO DE JOGADORES PREVISTOS -->
-  <div class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-800 gap-4">
+  <!-- 4. EXPLORAÇÃO DE JOGADORES PREVISTOS (COM ATUALIZAÇÃO LOCALIZADA) -->
+  <div id="block-players-table" class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm transition-all duration-300">
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between pb-4 border-b border-slate-800 gap-4">
       <div>
-        <h2 class="text-lg font-bold text-white">Exploração de Atletas (Conjunto de Teste)</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Auditoria individual com probabilidade contínua gerada pela rede</p>
+        <div class="flex items-center space-x-3">
+          <h2 class="text-lg font-bold text-white">Exploração de Atletas (Conjunto de Teste)</h2>
+          <span id="player-count-badge" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-indigo-300 font-mono text-xs border border-slate-700">
+            Exibindo <%= @all_players.size %> atletas
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">Filtros e busca instantâneos sem recarregar a tela</p>
       </div>
 
-      <!-- Filtros Rápidos -->
-      <div class="flex flex-wrap gap-1.5 text-xs">
-        <% [
-          ['all', 'Todos'],
-          ['tp', 'Verdadeiros Positivos (TP)'],
-          ['fp', 'Falsos Positivos (FP)'],
-          ['fn', 'Falsos Negativos (FN)'],
-          ['good', 'Real Good'],
-          ['bad', 'Real Bad']
-        ].each do |f_key, f_label| %>
-          <a href="/?filter=<%= f_key %>"
-             class="px-3 py-1 rounded-xl transition-all <%= @filter == f_key ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-800 text-slate-300 hover:bg-slate-700' %>">
-            <%= f_label %>
-          </a>
-        <% end %>
+      <!-- Barra de Filtros e Busca Localizada -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Campo de Pesquisa Instantânea -->
+        <div class="relative">
+          <input type="text" id="player-search" placeholder="Buscar jogador ou time..."
+                 class="w-48 sm:w-56 px-3 py-1.5 pl-8 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+          <span class="absolute left-2.5 top-2 text-slate-500 text-xs">🔍</span>
+        </div>
+
+        <!-- Botões de Filtros Rápidos (Sem Full Page Reload) -->
+        <div id="filter-buttons-container" class="flex flex-wrap gap-1 text-xs">
+          <% [
+            ['all', 'Todos'],
+            ['tp', 'Verdadeiros Positivos (TP)'],
+            ['fp', 'Falsos Positivos (FP)'],
+            ['fn', 'Falsos Negativos (FN)'],
+            ['good', 'Real Good'],
+            ['bad', 'Real Bad']
+          ].each do |f_key, f_label| %>
+            <button type="button" data-filter="<%= f_key %>"
+                    class="filter-btn px-3 py-1.5 rounded-xl transition-all font-medium <%= (@filter == f_key || (@filter.blank? && f_key == 'all')) ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30' : 'bg-slate-800 text-slate-300 hover:bg-slate-700' %>">
+              <%= f_label %>
+            </button>
+          <% end %>
+        </div>
       </div>
     </div>
 
-    <!-- Tabela de Jogadores -->
-    <div class="mt-4 overflow-x-auto">
+    <!-- Tabela de Jogadores com Rolagem Localizada -->
+    <div class="mt-4 overflow-x-auto max-h-[520px] overflow-y-auto rounded-xl border border-slate-800/40">
       <table class="w-full text-left text-sm">
-        <thead>
+        <thead class="sticky top-0 bg-slate-900/95 backdrop-blur-sm z-10">
           <tr class="text-xs uppercase text-slate-400 border-b border-slate-800 font-semibold">
             <th class="py-3 px-3">Jogador</th>
             <th class="py-3 px-3">Time</th>
@@ -312,14 +327,32 @@
             <th class="py-3 px-3">Status</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-800/60 font-mono text-xs">
-          <% @players.first(30).each do |p| %>
-            <tr class="hover:bg-slate-800/40 transition-colors <%= p[:real_performance] == 'Good' ? 'bg-indigo-950/20' : '' %>">
+        <tbody id="players-table-body" class="divide-y divide-slate-800/60 font-mono text-xs">
+          <% @all_players.each do |p| %>
+            <%
+              cat = if p[:real_performance] == 'Good' && p[:predicted_class] == 'Good'
+                      'tp'
+                    elsif p[:real_performance] == 'Bad' && p[:predicted_class] == 'Good'
+                      'fp'
+                    elsif p[:real_performance] == 'Good' && p[:predicted_class] == 'Bad'
+                      'fn'
+                    else
+                      'tn'
+                    end
+            %>
+            <tr class="player-row hover:bg-slate-800/40 transition-colors <%= p[:real_performance] == 'Good' ? 'bg-indigo-950/20' : '' %>"
+                data-name="<%= p[:player].downcase %>"
+                data-team="<%= p[:team].downcase %>"
+                data-pos="<%= p[:pos].downcase %>"
+                data-real="<%= p[:real_performance].downcase %>"
+                data-prob="<%= p[:predicted_prob] %>"
+                data-pred="<%= p[:predicted_class].downcase %>"
+                data-category="<%= cat %>">
               <td class="py-2.5 px-3 font-sans font-semibold text-white flex items-center space-x-2">
                 <% if p[:real_performance] == 'Good' %>
                   <span class="text-amber-400">⭐</span>
                 <% end %>
-                <span><%= p[:player] %></span>
+                <span class="player-name-text"><%= p[:player] %></span>
               </td>
               <td class="py-2.5 px-3 text-slate-300"><%= p[:team] %></td>
               <td class="py-2.5 px-3 text-slate-300"><%= p[:pos] %></td>
@@ -339,29 +372,31 @@
                 </div>
               </td>
               <td class="py-2.5 px-3">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold <%= p[:predicted_class] == 'Good' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'bg-slate-800 text-slate-400' %>">
+                <span class="row-pred-badge px-2 py-0.5 rounded-md text-[10px] font-bold <%= p[:predicted_class] == 'Good' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'bg-slate-800 text-slate-400' %>">
                   <%= p[:predicted_class] %>
                 </span>
               </td>
               <td class="py-2.5 px-3">
-                <% if p[:correct] %>
-                  <span class="text-emerald-400 font-bold">✓ Acerto</span>
-                <% else %>
-                  <span class="text-rose-400 font-bold">✗ Desvio</span>
-                <% end %>
+                <span class="row-status-text font-bold <%= p[:correct] ? 'text-emerald-400' : 'text-rose-400' %>">
+                  <%= p[:correct] ? '✓ Acerto' : '✗ Desvio' %>
+                </span>
               </td>
             </tr>
           <% end %>
+
+          <!-- Mensagem para busca sem resultados -->
+          <tr id="no-players-row" class="hidden">
+            <td colspan="9" class="py-12 text-center text-slate-500 font-sans">
+              Nenhum atleta corresponde aos filtros selecionados.
+            </td>
+          </tr>
         </tbody>
       </table>
-      <% if @players.size > 30 %>
-        <p class="text-xs text-slate-500 text-center mt-4">Exibindo os primeiros 30 de <%= @players.size %> atletas filtrados.</p>
-      <% end %>
     </div>
   </div>
 
   <!-- 5. TERMINAL DE LOGS DE EXECUÇÃO -->
-  <div class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm">
+  <div id="block-terminal-logs" class="rounded-3xl bg-slate-900/60 p-6 border border-slate-800/80 shadow-2xl backdrop-blur-sm transition-all duration-300">
     <div class="flex items-center justify-between pb-3 border-b border-slate-800">
       <div class="flex items-center space-x-2">
         <span class="text-xs">📜</span>
@@ -370,7 +405,7 @@
       <span class="text-[10px] text-slate-500 font-mono">Últimas 50 entradas</span>
     </div>
 
-    <div class="mt-4 p-4 rounded-2xl bg-black/60 border border-slate-800/80 font-mono text-xs text-slate-300 max-h-56 overflow-y-auto space-y-1">
+    <div id="logs-container" class="mt-4 p-4 rounded-2xl bg-black/60 border border-slate-800/80 font-mono text-xs text-slate-300 max-h-56 overflow-y-auto space-y-1">
       <% @logs.each do |line| %>
         <div class="leading-relaxed <%= line.include?('ERROR') ? 'text-rose-400 font-bold' : (line.include?('WARN') ? 'text-amber-400' : 'text-slate-300') %>">
           <%= line %>
@@ -380,38 +415,99 @@
   </div>
 </div>
 
-<!-- JAVASCRIPT DO FILE OBSERVER E THRESHOLD SLIDER -->
+<!-- ESTILOS E JAVASCRIPT DOS COMPONENTES LOCALIZADOS -->
+<style>
+  .block-updated-glow {
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6), 0 0 20px rgba(99, 102, 241, 0.2) !important;
+    transition: box-shadow 0.4s ease-in-out;
+  }
+</style>
+
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    // 1. FILE OBSERVER: Polling de mtime/checksum em /status a cada 2.5s
-    const signatureInput = document.getElementById('current-signature');
-    let currentSignature = signatureInput ? signatureInput.value : '';
-    const observerBadge = document.getElementById('observer-badge');
-    const toast = document.getElementById('reactive-toast');
+    let activeFilter = '<%= @filter.presence || "all" %>';
+    let searchQuery = '';
+    let currentThreshold = <%= @metrics['threshold'] || 0.50 %>;
 
-    setInterval(async () => {
-      try {
-        const response = await fetch(`/status?signature=${encodeURIComponent(currentSignature)}`);
-        if (!response.ok) return;
+    // ============================================================
+    // 1. FILTRAGEM LOCALIZADA DA TABELA DE JOGADORES (SEM RELOAD)
+    // ============================================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('player-search');
+    const tableBody = document.getElementById('players-table-body');
+    const countBadge = document.getElementById('player-count-badge');
+    const noPlayersRow = document.getElementById('no-players-row');
 
-        const data = await response.json();
-        if (data.changed) {
-          // Exibe o Toast Reativo
-          if (toast) {
-            toast.classList.remove('hidden');
-          }
-          currentSignature = data.signature;
-          // Recarrega a página automaticamente para reatividade completa
-          setTimeout(() => {
-            window.location.reload();
-          }, 1200);
+    function applyLocalizedFilter() {
+      const rows = document.querySelectorAll('.player-row');
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const cat  = row.dataset.category;
+        const real = row.dataset.real;
+        const name = row.dataset.name || '';
+        const team = row.dataset.team || '';
+
+        // Validação de categoria
+        let matchesCategory = false;
+        if (activeFilter === 'all') matchesCategory = true;
+        else if (activeFilter === 'tp' && cat === 'tp') matchesCategory = true;
+        else if (activeFilter === 'fp' && cat === 'fp') matchesCategory = true;
+        else if (activeFilter === 'fn' && cat === 'fn') matchesCategory = true;
+        else if (activeFilter === 'tn' && cat === 'tn') matchesCategory = true;
+        else if (activeFilter === 'good' && real === 'good') matchesCategory = true;
+        else if (activeFilter === 'bad' && real === 'bad') matchesCategory = true;
+
+        // Validação de busca
+        const matchesSearch = !searchQuery || name.includes(searchQuery) || team.includes(searchQuery);
+
+        if (matchesCategory && matchesSearch) {
+          row.style.display = '';
+          visibleCount++;
+        } else {
+          row.style.display = 'none';
         }
-      } catch (err) {
-        console.warn('File Observer status check falhou:', err);
-      }
-    }, 2500);
+      });
 
-    // 2. SLIDER DINÂMICO DE THRESHOLD
+      if (countBadge) {
+        countBadge.textContent = `Exibindo ${visibleCount} de ${rows.length} atletas`;
+      }
+
+      if (noPlayersRow) {
+        noPlayersRow.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    // Eventos nos botões de filtro
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        activeFilter = btn.dataset.filter;
+
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-xl transition-all font-medium bg-slate-800 text-slate-300 hover:bg-slate-700';
+        });
+        btn.className = 'filter-btn px-3 py-1.5 rounded-xl transition-all font-medium bg-indigo-600 text-white shadow-md shadow-indigo-600/30';
+
+        applyLocalizedFilter();
+      });
+    });
+
+    // Evento no input de busca rápida
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        applyLocalizedFilter();
+      });
+    }
+
+    // Inicialização da filtragem no carregamento
+    applyLocalizedFilter();
+
+
+    // ============================================================
+    // 2. CALIBRAÇÃO LOCALIZADA DE THRESHOLD (SLIDER DINÂMICO)
+    // ============================================================
     const slider = document.getElementById('threshold-slider');
     const sliderVal = document.getElementById('slider-val');
     const btnReset = document.getElementById('btn-reset-th');
@@ -420,6 +516,11 @@
     const dynPrec = document.getElementById('dyn-prec');
     const dynRec  = document.getElementById('dyn-rec');
 
+    const cardF1   = document.getElementById('card-f1');
+    const cardPrec = document.getElementById('card-prec');
+    const cardRec  = document.getElementById('card-rec');
+    const cardAcc  = document.getElementById('card-acc');
+
     const valTp = document.getElementById('val-tp');
     const valFp = document.getElementById('val-fp');
     const valTn = document.getElementById('val-tn');
@@ -427,22 +528,68 @@
     const cmBadge = document.getElementById('cm-threshold-badge');
 
     async function updateThreshold(th) {
-      if (sliderVal) sliderVal.textContent = parseFloat(th).toFixed(2);
-      if (cmBadge) cmBadge.textContent = `Limiar: ${parseFloat(th).toFixed(2)}`;
+      currentThreshold = parseFloat(th);
+      if (sliderVal) sliderVal.textContent = currentThreshold.toFixed(2);
+      if (cmBadge) cmBadge.textContent = `Limiar: ${currentThreshold.toFixed(2)}`;
 
       try {
         const res = await fetch(`/recalculate_threshold?threshold=${th}`);
         if (!res.ok) return;
         const data = await res.json();
 
-        if (dynF1)   dynF1.textContent   = `${data.f1_score}%`;
-        if (dynPrec) dynPrec.textContent = `${data.precision}%`;
-        if (dynRec)  dynRec.textContent  = `${data.recall}%`;
-
+        // 1. Atualiza bloco da Matriz de Confusão
         if (valTp) valTp.textContent = data.tp;
         if (valFp) valFp.textContent = data.fp;
         if (valTn) valTn.textContent = data.tn;
         if (valFn) valFn.textContent = data.fn;
+
+        // 2. Atualiza bloco do Sintetizador de Limiar
+        if (dynF1)   dynF1.textContent   = `${data.f1_score}%`;
+        if (dynPrec) dynPrec.textContent = `${data.precision}%`;
+        if (dynRec)  dynRec.textContent  = `${data.recall}%`;
+
+        // 3. Atualiza Cards do Topo
+        if (cardF1)   cardF1.textContent   = `${data.f1_score}%`;
+        if (cardPrec) cardPrec.textContent = `${data.precision}%`;
+        if (cardRec)  cardRec.textContent  = `${data.recall}%`;
+        if (cardAcc)  cardAcc.textContent  = `${data.accuracy}%`;
+
+        // 4. Atualiza predições das linhas da tabela de jogadores de acordo com o novo limiar
+        const rows = document.querySelectorAll('.player-row');
+        rows.forEach(row => {
+          const prob = parseFloat(row.dataset.prob);
+          const real = row.dataset.real; // 'good' ou 'bad'
+          const newPred = prob >= currentThreshold ? 'good' : 'bad';
+          const isGoodPred = newPred === 'good';
+          const isCorrect = (newPred === real);
+
+          // Atualiza categoria no dataset
+          let cat = 'tn';
+          if (real === 'good' && isGoodPred) cat = 'tp';
+          else if (real === 'bad' && isGoodPred) cat = 'fp';
+          else if (real === 'good' && !isGoodPred) cat = 'fn';
+          row.dataset.category = cat;
+          row.dataset.pred = newPred;
+
+          // Atualiza badge de predição
+          const predBadge = row.querySelector('.row-pred-badge');
+          if (predBadge) {
+            predBadge.textContent = isGoodPred ? 'Good' : 'Bad';
+            predBadge.className = `row-pred-badge px-2 py-0.5 rounded-md text-[10px] font-bold ${
+              isGoodPred ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'bg-slate-800 text-slate-400'
+            }`;
+          }
+
+          // Atualiza status (acerto / desvio)
+          const statusText = row.querySelector('.row-status-text');
+          if (statusText) {
+            statusText.textContent = isCorrect ? '✓ Acerto' : '✗ Desvio';
+            statusText.className = `row-status-text font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}`;
+          }
+        });
+
+        // Re-aplica filtros na tabela com os novos status
+        applyLocalizedFilter();
       } catch (e) {
         console.error('Erro ao recalcular threshold:', e);
       }
@@ -460,5 +607,96 @@
         updateThreshold(0.50);
       });
     }
+
+
+    // ============================================================
+    // 3. FILE OBSERVER: ATUALIZAÇÃO REATIVA EM BLOCOS SEPARADOS
+    // ============================================================
+    const signatureInput = document.getElementById('current-signature');
+    let currentSignature = signatureInput ? signatureInput.value : '';
+    const toast = document.getElementById('reactive-toast');
+
+    // Aplica efeito visual de destaque localizado em um bloco atualizado
+    function flashBlock(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.classList.add('block-updated-glow');
+      setTimeout(() => {
+        el.classList.remove('block-updated-glow');
+      }, 1500);
+    }
+
+    setInterval(async () => {
+      try {
+        const response = await fetch(`/status?signature=${encodeURIComponent(currentSignature)}`);
+        if (!response.ok) return;
+
+        const data = await response.json();
+        if (data.changed) {
+          // 1. Mostra o Toast de Notificação
+          if (toast) toast.classList.remove('hidden');
+
+          // 2. Busca o novo HTML da página em segundo plano
+          const pageRes = await fetch(window.location.href);
+          if (pageRes.ok) {
+            const htmlText = await pageRes.text();
+            const parser = new DOMParser();
+            const newDoc = parser.parseFromString(htmlText, 'text/html');
+
+            // 3. Atualiza BLOCO 1: Cards de Métricas Principais
+            const newCards = newDoc.getElementById('block-metrics-cards');
+            const curCards = document.getElementById('block-metrics-cards');
+            if (newCards && curCards) {
+              curCards.innerHTML = newCards.innerHTML;
+              flashBlock('block-metrics-cards');
+            }
+
+            // 4. Atualiza BLOCO 2: Matriz de Confusão
+            const newCm = newDoc.getElementById('block-confusion-matrix');
+            const curCm = document.getElementById('block-confusion-matrix');
+            if (newCm && curCm) {
+              curCm.innerHTML = newCm.innerHTML;
+              flashBlock('block-confusion-matrix');
+            }
+
+            // 5. Atualiza BLOCO 3: Curvas de Aprendizado (SVG)
+            const newCurves = newDoc.getElementById('block-learning-curves');
+            const curCurves = document.getElementById('block-learning-curves');
+            if (newCurves && curCurves) {
+              curCurves.innerHTML = newCurves.innerHTML;
+              flashBlock('block-learning-curves');
+            }
+
+            // 6. Atualiza BLOCO 4: Tabela de Jogadores (Preservando filtros ativos)
+            const newTableBody = newDoc.getElementById('players-table-body');
+            const curTableBody = document.getElementById('players-table-body');
+            if (newTableBody && curTableBody) {
+              curTableBody.innerHTML = newTableBody.innerHTML;
+              applyLocalizedFilter();
+              flashBlock('block-players-table');
+            }
+
+            // 7. Atualiza BLOCO 5: Logs do Terminal
+            const newLogs = newDoc.getElementById('logs-container');
+            const curLogs = document.getElementById('logs-container');
+            if (newLogs && curLogs) {
+              curLogs.innerHTML = newLogs.innerHTML;
+              curLogs.scrollTop = curLogs.scrollHeight;
+              flashBlock('block-terminal-logs');
+            }
+
+            // Atualiza assinatura atual sem recarregar a janela
+            currentSignature = data.signature;
+
+            // Oculta o toast após 3.5 segundos
+            setTimeout(() => {
+              if (toast) toast.classList.add('hidden');
+            }, 3500);
+          }
+        }
+      } catch (err) {
+        console.warn('File Observer status check falhou:', err);
+      }
+    }, 2500);
   });
 </script>

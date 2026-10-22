@@ -1,4 +1,4 @@
-# 📊 Roteiro para Criação de Slides — Rede Neural MLP em Ruby Puro
+# 📊 Roteiro para Criação de Slides — Rede Neural MLP
 ## Previsão e Classificação de Desempenho de Jogadores da NBA (`Good` vs `Bad`)
 
 > [!TIP]
@@ -8,13 +8,13 @@
 ---
 
 ### Slide 1: Capa
-- **Título**: Rede Neural MLP em Ruby Puro — Previsão de Desempenho na NBA
+- **Título**: Rede Neural MLP — Previsão de Desempenho na NBA
 - **Subtítulo**: Implementação *From Scratch* (Zero Bibliotecas Externas) com Dashboard Reativo
 - **Autores**: Izabelle Machado Bof, João Pedro Corso de Oliveira, Rafael Rossa
 - **Instituição**: Universidade de Caxias do Sul (UCS) — Inteligência Artificial
 - **Layout Sugerido**: Título de impacto centralizado com fundo escuro, gradiente sutil em azul-índigo e elementos de basquete/redes neurais.
 - **Notas do Apresentador**:
-  > Apresentamos a implementação completa de uma Rede Neural Perceptron Multicamadas (MLP) desenvolvida do zero em Ruby puro, sem nenhuma biblioteca externa de Machine Learning. O objetivo foi classificar jogadores da NBA na temporada 2022-23 entre desempenhos de elite (`Good`) e desempenhos regulares (`Bad`), combinando rigor matemático absoluto com um painel visual reativo.
+  > Apresentamos a implementação completa de uma Rede Neural Perceptron Multicamadas (MLP) desenvolvida do zero em Ruby, sem nenhuma biblioteca externa de Machine Learning. O objetivo foi classificar jogadores da NBA na temporada 2022-23 entre desempenhos de elite (`Good`) e desempenhos regulares (`Bad`), combinando rigor matemático com um painel visual reativo.
 
 ---
 
@@ -112,7 +112,7 @@
 
 ---
 
-### Slide 7: Backpropagation e Verificação "Nível NASA"
+### Slide 7: Backpropagation e Verificação Numérica de Gradientes
 - **Título**: Retropropagação do Erro e Gradient Checking
 - **Layout Sugerido**: Tabela comparativa e destaque de métrica de erro relativo.
 - **Conteúdo do Slide**:
@@ -203,7 +203,7 @@
 - **Título**: Conclusões e Conquistas do Projeto
 - **Layout Sugerido**: 4 Big Numbers / Conquistas em grade 2x2.
 - **Conteúdo do Slide**:
-  - **Zero Dependências de ML**: 100% Ruby puro (Standard Library), matemática e álgebra linear próprias.
+  - **Zero Dependências de ML**: Desenvolvido com a Standard Library do Ruby, com operações matemáticas e álgebra linear próprias.
   - **Rigor Matemático Analítico**: Gradient Checking com erro $< 10^{-8}$ e 25.299 asserções de testes unitários aprovadas.
   - **Métricas de Excelência**: 99,02% Acurácia, 100% Precisão, 90% Recall e 94,74% F1-Score no teste.
   - **Solução Completa de Ponta a Ponta**: Pipeline de dados com proteção anti-leakage, CLI executável e dashboard reativo em tempo real.

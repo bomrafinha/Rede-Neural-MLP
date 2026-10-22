@@ -5,7 +5,7 @@ require_relative '../errors'
 module MLPEngine
   module Evaluation
     ##
-    # Matriz de Confusão Binária implementada artesanalmente em Ruby puro.
+    # Matriz de Confusão Binária implementada em Ruby.
     #
     # Compara rótulos reais binários (y \in {0.0, 1.0}) com probabilidades preditas (\hat{y} \in (0, 1)),
     # dado um limiar de decisão \theta (threshold).

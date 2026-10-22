@@ -95,7 +95,7 @@ module MLPEngine
 
       ##
       # Gera uma variável aleatória com distribuição Normal N(mean, std_dev)
-      # utilizando a transformada exata de Box-Muller em Ruby puro.
+      # utilizando a transformada exata de Box-Muller.
       # @param mean [Float] Média.
       # @param std_dev [Float] Desvio-padrão.
       # @return [Float] Valor amostrado.

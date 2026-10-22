@@ -8,7 +8,7 @@ description: >-
 
 # MLP Ruby Engine Skill
 
-Este skill orienta a implementação e depuração do motor matemático de Rede Neural Perceptron Multicamadas (MLP) utilizando exclusivamente Ruby puro.
+Este skill orienta a implementação e depuração do motor matemático de Rede Neural Perceptron Multicamadas (MLP) utilizando a biblioteca padrão do Ruby.
 
 ## 1. Arquitetura da Rede e Representação de Dados
 

@@ -120,3 +120,59 @@
 [2026-10-22 11:49:21.136] [INFO ] Modelo neural salvo com sucesso em: /home/rafael.rossa/Projetos/Rede-Neural-MLP/mlp_engine/output/test_model.json
 [2026-10-22 11:49:21.136] [INFO ] Modelo neural carregado com sucesso a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/mlp_engine/output/test_model.json
 [2026-10-22 11:49:21.137] [INFO ] Calibração de Threshold concluída: Limiar Ótimo = 0.3 (F1: 80.0%) vs Limiar Padrão 0.50 (F1: 50.0%).
+[2026-10-22 13:50:07.037] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 13:50:07.057] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 13:50:07.057] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 13:50:07.063] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 13:50:07.082] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 13:50:07.082] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 13:50:07.082] [INFO ] Resolução de transferências concluída. 622 registros consolidados em 508 atletas únicos.
+[2026-10-22 13:50:07.099] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 13:50:07.118] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 13:50:07.118] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 13:50:07.118] [INFO ] Resolução de transferências concluída. 622 registros consolidados em 508 atletas únicos.
+[2026-10-22 13:50:07.127] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 13:50:07.144] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 13:50:07.144] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 13:50:07.144] [INFO ] Resolução de transferências concluída. 622 registros consolidados em 508 atletas únicos.
+[2026-10-22 13:50:07.150] [INFO ] Divisão estratificada concluída com sucesso: Treino = 406 amostras (9.61% Good), Teste = 102 amostras (9.8% Good).
+[2026-10-22 13:50:07.150] [INFO ] Divisão estratificada concluída com sucesso: Treino = 406 amostras (9.61% Good), Teste = 102 amostras (9.8% Good).
+[2026-10-22 13:50:07.150] [INFO ] Divisão estratificada concluída com sucesso: Treino = 406 amostras (9.61% Good), Teste = 102 amostras (9.8% Good).
+[2026-10-22 13:50:07.151] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 13:50:07.169] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 13:50:07.169] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 13:50:07.169] [INFO ] Resolução de transferências concluída. 622 registros consolidados em 508 atletas únicos.
+[2026-10-22 13:50:07.175] [INFO ] Divisão estratificada concluída com sucesso: Treino = 406 amostras (9.61% Good), Teste = 102 amostras (9.8% Good).
+[2026-10-22 13:50:07.220] [INFO ] Iniciando treinamento: 1500 épocas, lr=0.5, batch_size=1, amostras=4.
+[2026-10-22 13:50:07.360] [INFO ] Treinamento concluído com sucesso.
+[2026-10-22 13:50:07.361] [INFO ] Modelo neural salvo com sucesso em: /home/rafael.rossa/Projetos/Rede-Neural-MLP/mlp_engine/output/test_model.json
+[2026-10-22 13:50:07.361] [INFO ] Modelo neural carregado com sucesso a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/mlp_engine/output/test_model.json
+[2026-10-22 13:50:07.362] [INFO ] Calibração de Threshold concluída: Limiar Ótimo = 0.3 (F1: 80.0%) vs Limiar Padrão 0.50 (F1: 50.0%).
+[2026-10-22 14:01:39.936] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 14:01:39.956] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 14:01:39.956] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 14:01:39.962] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 14:01:39.981] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 14:01:39.982] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 14:01:39.982] [INFO ] Resolução de transferências concluída. 622 registros consolidados em 508 atletas únicos.
+[2026-10-22 14:01:40.000] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 14:01:40.019] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 14:01:40.019] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 14:01:40.019] [INFO ] Resolução de transferências concluída. 622 registros consolidados em 508 atletas únicos.
+[2026-10-22 14:01:40.028] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 14:01:40.045] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 14:01:40.045] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 14:01:40.046] [INFO ] Resolução de transferências concluída. 622 registros consolidados em 508 atletas únicos.
+[2026-10-22 14:01:40.051] [INFO ] Divisão estratificada concluída com sucesso: Treino = 406 amostras (9.61% Good), Teste = 102 amostras (9.8% Good).
+[2026-10-22 14:01:40.051] [INFO ] Divisão estratificada concluída com sucesso: Treino = 406 amostras (9.61% Good), Teste = 102 amostras (9.8% Good).
+[2026-10-22 14:01:40.051] [INFO ] Divisão estratificada concluída com sucesso: Treino = 406 amostras (9.61% Good), Teste = 102 amostras (9.8% Good).
+[2026-10-22 14:01:40.052] [INFO ] Carregando dataset a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/dataset.csv
+[2026-10-22 14:01:40.070] [INFO ] Descartando registro nulo corrompido.
+[2026-10-22 14:01:40.070] [INFO ] Armazenando registro sem rótulo de desempenho para inferência qualitativa: Kristaps Porziņģis
+[2026-10-22 14:01:40.070] [INFO ] Resolução de transferências concluída. 622 registros consolidados em 508 atletas únicos.
+[2026-10-22 14:01:40.076] [INFO ] Divisão estratificada concluída com sucesso: Treino = 406 amostras (9.61% Good), Teste = 102 amostras (9.8% Good).
+[2026-10-22 14:01:40.125] [INFO ] Iniciando treinamento: 1500 épocas, lr=0.5, batch_size=1, amostras=4.
+[2026-10-22 14:01:40.264] [INFO ] Treinamento concluído com sucesso.
+[2026-10-22 14:01:40.265] [INFO ] Modelo neural salvo com sucesso em: /home/rafael.rossa/Projetos/Rede-Neural-MLP/mlp_engine/output/test_model.json
+[2026-10-22 14:01:40.265] [INFO ] Modelo neural carregado com sucesso a partir de: /home/rafael.rossa/Projetos/Rede-Neural-MLP/mlp_engine/output/test_model.json
+[2026-10-22 14:01:40.266] [INFO ] Calibração de Threshold concluída: Limiar Ótimo = 0.3 (F1: 80.0%) vs Limiar Padrão 0.50 (F1: 50.0%).

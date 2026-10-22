@@ -85,7 +85,7 @@ Este documento é a **fonte da verdade operacional** para o desenvolvimento do p
 ## 📐 Fase 2: Álgebra Linear Primitiva e Matemática Segura (`mlp_engine/lib/mlp/`)
 
 ### 2.1 Operações Vetoriais e Matriciais Artesanais
-- [x] 2.1.1. Criar módulo `mlp_engine/lib/mlp/math_utils.rb` contendo operações vetorizadas em Ruby puro.
+- [x] 2.1.1. Criar módulo `mlp_engine/lib/mlp/math_utils.rb` contendo operações vetorizadas em Ruby.
 - [x] 2.1.2. Implementar produto escalar seguro: `dot_product(vec_a, vec_b)` com asserção de tamanhos iguais.
 - [x] 2.1.3. Implementar multiplicação matriz-vetor: `matrix_vector_mult(matrix, vector)`.
 - [x] 2.1.4. Implementar soma de vetores: `vector_add(vec_a, vec_b)`.
@@ -319,7 +319,7 @@ Este documento é a **fonte da verdade operacional** para o desenvolvimento do p
 
 ---
 
-## 🏆 Fase 17: Verificação Final "Nível NASA"
+## 🏆 Fase 17: Verificação Final e Testes de Gradiente
 
 - [x] 17.1. Executar bateria completa de testes: `ruby -Imlp_engine/lib mlp_engine/test/test_suite.rb` com 100% de sucesso.
 - [x] 17.2. Testar execução de ponta a ponta no Linux (Kubuntu/Fedora) e no Windows (PowerShell/WSL2).

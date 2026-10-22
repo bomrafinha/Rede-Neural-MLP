@@ -1,4 +1,4 @@
-# AGENTS.md — Diretrizes e Instruções de Agente para o Projeto Rede Neural MLP (Ruby Puro)
+# AGENTS.md — Diretrizes e Instruções de Agente para o Projeto Rede Neural MLP
 
 Este documento define os princípios, padrões arquiteturais e restrições operacionais para agentes de IA (Antigravity, Copilot, Cursor, Windsurf, Claude Code, etc.) que atuam neste repositório.
 
@@ -6,10 +6,10 @@ Este documento define os princípios, padrões arquiteturais e restrições oper
 
 ## 1. Visão Geral do Projeto
 
-- **Nome do Projeto**: Rede Neural MLP em Ruby Puro — Previsão de Desempenho de Jogadores da NBA.
+- **Nome do Projeto**: Rede Neural MLP — Previsão de Desempenho de Jogadores da NBA.
 - **Autoria / Integrantes**: Izabelle Machado Bof, João Pedro Corso de Oliveira, Rafael Rossa.
 - **Instituição**: Universidade de Caxias do Sul (UCS).
-- **Objetivo**: Implementar uma rede neural perceptron multicamada (Multi-Layer Perceptron - MLP) **do zero absoluto**, utilizando **exclusivamente Ruby puro** (Standard Library), sem o auxílio de bibliotecas ou frameworks externos de Machine Learning.
+- **Objetivo**: Implementar uma rede neural perceptron multicamada (Multi-Layer Perceptron - MLP) **do zero absoluto**, utilizando a **Standard Library do Ruby**, sem o auxílio de bibliotecas ou frameworks externos de Machine Learning.
 - **Problema de Negócio**: Classificação supervisionada binária de jogadores de basquete da NBA em categorias de desempenho: `Good` (alta performance / elite) vs `Bad` (desempenho padrão / banco / rotação curta).
 - **Ambientes Alvo**: Linux (Kubuntu 26.04, Fedora 44 com `rbenv`) e Windows (10/11 nativo ou WSL2). Consulte [`documentation/guia_instalacao_e_execucao.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/guia_instalacao_e_execucao.md).
 - **Pós-Processamento e Visual**: Histórico exportado em CSV para gráficos; interface visual dedicada a ser implementada em pasta separada após 100% da parte funcional concluída.
@@ -41,7 +41,7 @@ Toda a dinâmica da rede neural deve ser desenvolvida manualmente:
 - **Valores Nulos e Formatação Mista**:
   - Existem colunas com formatação brasileira (vírgula como decimal, ex: `FG%.1`) e divisões por zero que geram nulos (ex: `FT%` quando `FTA == 0`). O pipeline de dados deve tratar isso explicitamente.
 
-### 2.4. Rigor e Assertividade "Nível NASA"
+### 2.4. Rigor e Assertividade Matemática
 - **Corretude Matemática Absoluta**: Toda fórmula (Forward, Backprop, MSE, BCE, Sigmoide, ReLU, Métricas) deve ser implementada com rigor milimétrico e verificada analiticamente.
 - **Programação Defensiva**:
   - Proteger operações exponenciais com *clamping* contra estouro de ponto flutuante (`safe_exp`).
@@ -79,17 +79,21 @@ Toda a dinâmica da rede neural deve ser desenvolvida manualmente:
     - Logar stack traces e contexto completo de exceções antes de falhar de forma graciosa.
   - Gravar todos os logs de execução e erros no arquivo dedicado: `output/execution.log` e transmitir eventos essenciais ao console.
 
+### 2.8. Tom, Estilo e Proibição Estrita de Jargões
+- ⛔ **Proibido expressamente utilizar nos comentários de código, docstrings, documentações, relatórios, apresentações ou interfaces termos como `"Ruby Puro"`, `"Nível NASA"` ou `"Padrão NASA"`**.
+- O projeto utiliza a biblioteca padrão do Ruby e aplica validações matemáticas rigorosas, mas esses aspectos devem ser explicados de maneira técnica, natural, objetiva e profissional, sem jargões desnecessários ou pretensiosos.
+
 ---
 
 ## 3. Padrões de Código e Arquitetura do Repositório
 
 O repositório é desacoplado em módulos independentes na raiz:
-- **`mlp_engine/`**: Subpasta dedicada ao motor de Rede Neural em Ruby Puro:
+- **`mlp_engine/`**: Subpasta dedicada ao motor de Rede Neural em Ruby (Standard Library):
   - `mlp_engine/lib/mlp/`: Modelos matemáticos da rede (`Network`, `Layer`, `Neuron`, `Activations`, `Losses`).
   - `mlp_engine/lib/data/`: Pipeline de dados (`Cleaner`, `Encoder`, `Normalizer`, `Splitter`).
   - `mlp_engine/lib/evaluation/`: Avaliação e métricas (`ConfusionMatrix`, `Metrics`, `Reporter`).
   - `mlp_engine/bin/`: Scripts executáveis (`train.rb`, `evaluate.rb`).
-  - `mlp_engine/test/`: Testes unitários com Ruby puro sem frameworks externos.
+  - `mlp_engine/test/`: Testes unitários com Ruby sem frameworks externos.
 - **`output/`**: Pasta compartilhada na raiz do projeto onde o motor gera os CSVs e JSONs consumidos pela camada visual (`historico_treinamento.csv`, `metricas_finais.json`, `predicoes_jogadores.csv`).
 - **`dashboard/` (ou `web_dashboard/`)**: Aplicação visual futura independente em Ruby on Rails + TailwindCSS (local), dedicada a ler os resultados de `output/` e equipada com um **File Observer** para atualização automática reativa da tela sempre que novos arquivos forem gerados pelo motor.
 

@@ -3,7 +3,7 @@
 require_relative '../test_helper'
 require_relative '../../lib/mlp/network'
 
-puts "\n[Iniciando Testes: Gradient Checking - Rigor 'Nível NASA' por Diferenças Finitas]"
+puts "\n[Iniciando Testes: Gradient Checking por Diferenças Finitas]"
 
 def compute_loss_for_input(net, x, y)
   prob = net.forward(x)
