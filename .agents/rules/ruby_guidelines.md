@@ -34,15 +34,17 @@ Este guia define as boas práticas para o código Ruby deste projeto.
 ## 3. Estrutura de Diretórios Recomendada
 ```text
 .
-├── bin/                 # Scripts executáveis de linha de comando
-│   ├── train.rb
-│   ├── evaluate.rb
-│   └── predict.rb
-├── lib/                 # Código fonte da biblioteca
-│   ├── mlp/             # Núcleo da rede neural
-│   ├── data/            # Carregamento e tratamento de dados
-│   └── evaluation/      # Métricas de validação
-├── test/                # Testes automatizados (Minitest ou testes manuais)
-├── documentation/       # Documentação do projeto, dataset e relatórios
-└── .agents/             # Skills e regras para Antigravity e assistentes
+├── mlp_engine/              # Motor da Rede Neural em Ruby Puro
+│   ├── bin/                 # Scripts executáveis de linha de comando
+│   │   ├── train.rb
+│   │   └── evaluate.rb
+│   ├── lib/                 # Código fonte da biblioteca
+│   │   ├── mlp/             # Núcleo da rede neural (Network, Layer, etc.)
+│   │   ├── data/            # Carregamento e tratamento de dados NBA
+│   │   └── evaluation/      # Métricas e matriz de confusão
+│   └── test/                # Testes automatizados unitários
+├── dashboard/               # Interface visual dedicada (Rails + Tailwind, futura)
+├── output/                  # Pasta compartilhada na raiz (CSVs e JSONs gerados)
+├── documentation/           # Documentação do projeto, dataset e relatórios
+└── .agents/                 # Skills e regras para Antigravity e assistentes
 ```

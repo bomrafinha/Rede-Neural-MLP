@@ -113,30 +113,31 @@ graph LR
 
 ```text
 Rede-Neural-MLP/
-├── AGENTS.md                  # Diretrizes universais para assistentes de IA
-├── GEMINI.md                  # Configurações de contexto para Google Antigravity
-├── README.md                  # Este arquivo de apresentação e guia
-├── .agents/                   # Sistema de Customização do Antigravity
-│   ├── rules/                 # Regras de código Ruby e integridade de dados
-│   └── skills/                # Skills modulares (Pipeline, MLP Engine, Métricas)
-├── .github/                   # Instruções específicas para GitHub Copilot
+├── mlp_engine/                  # Motor da Rede Neural em Ruby Puro
+│   ├── bin/                     # Scripts executáveis (train.rb, evaluate.rb)
+│   ├── lib/                     # Biblioteca modular (data, mlp, evaluation)
+│   └── test/                    # Testes automatizados unitários
+├── output/                      # Pasta compartilhada na raiz (CSVs e JSONs para a interface)
+│   ├── historico_treinamento.csv # Histórico de perdas e acurácias
+│   ├── metricas_finais.json     # Matriz de confusão e métricas
+│   └── predicoes_jogadores.csv  # Previsões individuais dos atletas
+├── dashboard/                   # Aplicação visual em Ruby on Rails + Tailwind (futura)
+├── documentation/               # Documentação analítica, guias e dataset
+│   ├── Definicao.md             # Proposta acadêmica original da disciplina
+│   ├── dataset.csv              # Base de dados oficial dos jogadores da NBA
+│   ├── guia_instalacao_e_execucao.md # Guia completo para Linux e Windows
+│   └── analise_sequencial_detalhada_mlp.md # Planejamento micro-granular
+├── .agents/                     # Sistema de Customização do Antigravity
+│   ├── rules/                   # Regras de código Ruby e integridade de dados
+│   └── skills/                  # Skills modulares (Pipeline, MLP Engine, Métricas)
+├── .github/                     # Instruções específicas para GitHub Copilot
 │   └── copilot-instructions.md
-├── .vscode/                   # Configurações e tarefas de execução no VS Code
+├── .vscode/                     # Configurações e tarefas de execução no VS Code
 │   ├── settings.json
 │   └── tasks.json
-├── bin/                       # Scripts executáveis de linha de comando
-│   ├── run_audit.rb           # Auditoria e diagnóstico rápido do dataset
-│   ├── train.rb               # Treinamento da rede neural
-│   └── evaluate.rb            # Avaliação de métricas e calibração de limiar
-├── lib/                       # Biblioteca modular em Ruby Puro
-│   ├── data/                  # Ingestão, sanitização, encoding e split estratificado
-│   ├── mlp/                   # Motor matemático da rede (Forward, Backprop, Ativações)
-│   └── evaluation/            # Matriz de confusão manual e métricas
-├── test/                      # Testes automatizados (Minitest/unitários puros)
-└── documentation/             # Documentos analíticos e especificações acadêmicas
-    ├── Definicao.md           # Proposta acadêmica original da disciplina
-    ├── dataset.csv            # Base de dados dos jogadores da NBA
-    └── analise_sequencial_detalhada_mlp.md # Planejamento micro-granular de implementação
+├── AGENTS.md                    # Diretrizes universais para assistentes de IA
+├── GEMINI.md                    # Configurações de contexto para Google Antigravity
+└── README.md                    # Este arquivo de apresentação e guia
 ```
 
 ---

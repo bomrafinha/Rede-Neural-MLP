@@ -78,39 +78,45 @@ O projeto será estruturado de forma desacoplada dentro de convenções consagra
 
 ```text
 Rede-Neural-MLP/
-├── bin/
-│   ├── run_audit.rb             # Script rápido de inspeção do dataset
-│   ├── train.rb                 # Execução principal do pipeline de treinamento
-│   └── evaluate.rb              # Avaliação detalhada de modelo treinado
-├── lib/
-│   ├── data/
-│   │   ├── csv_parser.rb        # Leitura manual e higienização inicial
-│   │   ├── cleaner.rb           # Filtro TOT, remoção de nulos e descarte de colunas
-│   │   ├── encoder.rb           # One-Hot Encoding de Pos e codificação de target
-│   │   ├── normalizer.rb        # Min-Max Scaling puro calculado no treino
-│   │   └── splitter.rb          # Divisão estratificada (Stratified Train/Test Split)
-│   ├── mlp/
-│   │   ├── network.rb           # Gerenciador da rede neural (ciclo forward, backward, train)
-│   │   ├── layer.rb             # Representação de camada de neurônios
-│   │   ├── activations.rb       # Sigmoide, ReLU, Tanh e suas derivadas
-│   │   ├── losses.rb            # Erro Quadrático Médio (MSE) e Binary Cross-Entropy
-│   │   └── optimizers.rb        # Descida do Gradiente Estocástica (SGD) e Mini-Batch
-│   └── evaluation/
-│       ├── confusion_matrix.rb  # Cálculo manual de TP, FP, TN, FN
-│       ├── metrics.rb           # Acurácia, Precisão, Recall, F1-Score
-│       ├── threshold_tuner.rb   # Otimizador de limiar para classes desbalanceadas
-│       └── reporter.rb          # Relatórios formatados e gráficos em terminal
-├── test/
-│   ├── data_test.rb             # Validação do pipeline de dados
-│   ├── math_test.rb             # Teste numérico das ativações, derivadas e perdas
-│   └── mlp_test.rb              # Teste de convergência da rede em problemas sintéticos (XOR)
-├── documentation/
+├── mlp_engine/                  # Motor da Rede Neural em Ruby Puro
+│   ├── bin/
+│   │   ├── run_audit.rb         # Script rápido de inspeção do dataset
+│   │   ├── train.rb             # Execução principal do pipeline de treinamento
+│   │   └── evaluate.rb          # Avaliação detalhada de modelo treinado
+│   ├── lib/
+│   │   ├── data/
+│   │   │   ├── cleaner.rb       # Filtro TOT, remoção de nulos e descarte de colunas
+│   │   │   ├── encoder.rb       # One-Hot Encoding de Pos e codificação de target
+│   │   │   ├── normalizer.rb    # Min-Max Scaling puro calculado no treino
+│   │   │   └── splitter.rb      # Divisão estratificada (Stratified Train/Test Split)
+│   │   ├── mlp/
+│   │   │   ├── network.rb       # Gerenciador da rede neural (ciclo forward, backward, train)
+│   │   │   ├── layer.rb         # Representação de camada de neurônios
+│   │   │   ├── activations.rb   # Sigmoide, ReLU, Tanh e suas derivadas
+│   │   │   ├── losses.rb        # Erro Quadrático Médio (MSE) e Binary Cross-Entropy
+│   │   │   └── optimizers.rb    # Descida do Gradiente Estocástica (SGD) e Mini-Batch
+│   │   └── evaluation/
+│   │       ├── confusion_matrix.rb  # Cálculo manual de TP, FP, TN, FN
+│   │       ├── metrics.rb       # Acurácia, Precisão, Recall, F1-Score
+│   │       ├── threshold_tuner.rb # Otimizador de limiar para classes desbalanceadas
+│   │       └── reporter.rb      # Relatórios formatados e exportador
+│   └── test/
+│       ├── data_test.rb         # Validação do pipeline de dados
+│       ├── math_test.rb         # Teste numérico das ativações, derivadas e perdas
+│       └── mlp_test.rb          # Teste de convergência da rede em problemas sintéticos (XOR)
+├── output/                      # Pasta compartilhada na raiz (CSVs e JSONs para a interface)
+│   ├── historico_treinamento.csv # Época, loss de treino, loss de validação, acurácia
+│   ├── metricas_finais.json     # Métricas consolidadas e matriz de confusão
+│   └── predicoes_jogadores.csv  # Predições individuais dos atletas
+├── dashboard/                   # Aplicação visual independente em Ruby on Rails + Tailwind (futura)
+├── documentation/               # Documentação acadêmica, guias e dataset
 │   ├── Definicao.md             # Especificação original do trabalho acadêmico
 │   ├── dataset.csv              # Base de dados oficial da NBA
+│   ├── guia_instalacao_e_execucao.md # Guia completo para Kubuntu, Fedora e Windows
 │   └── analise_sequencial_detalhada_mlp.md # Este documento de planejamento
 ├── .agents/                     # Antigravity Skills e Rules
 ├── .github/                     # Instruções para GitHub Copilot
-├── .vscode/                     # Configurações de workspace do VS Code
+├── .vscode/                     # Configurações de workspace e tasks do VS Code
 ├── AGENTS.md                    # Diretrizes universais de agentes
 ├── GEMINI.md                    # Instruções Antigravity/Gemini
 └── README.md                    # Apresentação do projeto e manual de execução

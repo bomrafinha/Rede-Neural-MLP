@@ -43,19 +43,24 @@ Toda a dinâmica da rede neural deve ser desenvolvida manualmente:
 
 ---
 
-## 3. Padrões de Código e Arquitetura Ruby
+## 3. Padrões de Código e Arquitetura do Repositório
 
-- **Orientação a Objetos Limpa e Modular**:
-  - `lib/mlp/`: Modelos matemáticos da rede (`Network`, `Layer`, `Neuron`, `Activations`, `Losses`).
-  - `lib/data/`: Pipeline de dados (`CsvLoader`, `Cleaner`, `Encoder`, `Normalizer`, `Splitter`).
-  - `lib/evaluation/`: Avaliação e métricas (`ConfusionMatrix`, `Metrics`, `Reporter`).
-  - `bin/`: Scripts executáveis (`train.rb`, `evaluate.rb`, `predict.rb`).
-  - `test/` ou `spec/`: Testes unitários com Minitest ou RSpec puro.
-- **Performance e Eficiência Numérica**:
-  - Em Ruby, iterações excessivas em loops aninhados podem ser lentas. Utilize operações vetorizadas eficientes em `Array#map`, `Array#zip` e `inject(:+)`.
-  - Adicione pequenas constantes ($\epsilon = 10^{-15}$) em cálculos logarítmicos e divisões para prevenir `NaN` e `Infinity`.
-- **Reprodutibilidade**:
-  - Toda inicialização pseudo-aleatória deve aceitar uma semente (`seed`) configurável (ex: `Random.new(42)`).
+O repositório é desacoplado em módulos independentes na raiz:
+- **`mlp_engine/`**: Subpasta dedicada ao motor de Rede Neural em Ruby Puro:
+  - `mlp_engine/lib/mlp/`: Modelos matemáticos da rede (`Network`, `Layer`, `Neuron`, `Activations`, `Losses`).
+  - `mlp_engine/lib/data/`: Pipeline de dados (`Cleaner`, `Encoder`, `Normalizer`, `Splitter`).
+  - `mlp_engine/lib/evaluation/`: Avaliação e métricas (`ConfusionMatrix`, `Metrics`, `Reporter`).
+  - `mlp_engine/bin/`: Scripts executáveis (`train.rb`, `evaluate.rb`).
+  - `mlp_engine/test/`: Testes unitários com Ruby puro sem frameworks externos.
+- **`output/`**: Pasta compartilhada na raiz do projeto onde o motor gera os CSVs e JSONs consumidos pela camada visual (`historico_treinamento.csv`, `metricas_finais.json`, `predicoes_jogadores.csv`).
+- **`dashboard/` (ou `web_dashboard/`)**: Aplicação visual futura independente em Ruby on Rails + TailwindCSS (local), dedicada unicamente a ler os resultados de `output/`.
+
+### 3.1. Performance e Eficiência Numérica
+- Em Ruby, iterações excessivas em loops aninhados podem ser lentas. Utilize operações vetorizadas eficientes em `Array#map`, `Array#zip` e `inject(:+)`.
+- Adicione pequenas constantes ($\epsilon = 10^{-15}$) em cálculos logarítmicos e divisões para prevenir `NaN` e `Infinity`.
+
+### 3.2. Reprodutibilidade
+- Toda inicialização pseudo-aleatória deve aceitar uma semente (`seed`) configurável (ex: `Random.new(42)`).
 
 ---
 
@@ -65,14 +70,13 @@ Toda a dinâmica da rede neural deve ser desenvolvida manualmente:
   ```bash
   ruby -v
   ```
-- **Executar a suíte de testes**:
+- **Executar a suíte de testes do motor MLP**:
   ```bash
-  ruby -Ilib test/test_suite.rb
-  # ou rake test
+  ruby -Imlp_engine/lib mlp_engine/test/test_suite.rb
   ```
 - **Executar pipeline de treinamento**:
   ```bash
-  ruby bin/train.rb
+  ruby mlp_engine/bin/train.rb
   ```
 
 ---

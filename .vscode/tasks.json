@@ -14,7 +14,7 @@
     {
       "label": "Run Tests",
       "type": "shell",
-      "command": "ruby -Ilib -e 'Dir.glob(\"test/**/*_test.rb\").each { |f| require_relative f }'",
+      "command": "ruby -Imlp_engine/lib -e 'Dir.glob(\"mlp_engine/test/**/*_test.rb\").each { |f| require_relative f }'",
       "group": {
         "kind": "test",
         "isDefault": true
@@ -27,7 +27,7 @@
     {
       "label": "Train Neural Network",
       "type": "shell",
-      "command": "ruby bin/train.rb",
+      "command": "ruby mlp_engine/bin/train.rb",
       "group": "build",
       "presentation": {
         "reveal": "always",

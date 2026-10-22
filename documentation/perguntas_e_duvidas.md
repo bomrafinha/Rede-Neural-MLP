@@ -67,8 +67,11 @@ Você pode responder diretamente no chat ou preencher as respostas neste própri
 ---
 
 > [!NOTE]
-> **Perguntas Respondidas e Incorporadas ao Projeto:**
-> - **Visualizações (3.1)**: Definido que o histórico de treinamento será exportado em CSV para plotagem externa. Após a conclusão de 100% da parte funcional, será desenvolvida uma interface visual em pasta dedicada.
-> - **Integrantes do Grupo (4.1)**: Izabelle Machado Bof, João Pedro Corso de Oliveira, Rafael Rossa.
-> - **Formato de Entrega (4.2)**: Serão elaborados tanto o relatório completo em Markdown (`documentation/relatorio_final.md`) quanto o roteiro em tópicos para apresentação de slides (`documentation/roteiro_apresentacao_slides.md`).
+> **Definições Adotadas e Estrutura Arquitetural:**
+> - **Avanço com Padrões Recomendados**: A implementação segue com as Opções Recomendadas (A) para as perguntas 1.1 a 2.3 de forma 100% parametrizável (podendo ser ajustadas posteriormente via parâmetros de execução sem refatoração).
+> - **Organização de Pastas**: Para manter a raiz limpa, todo o núcleo da rede neural residirá na subpasta `mlp_engine/` (`mlp_engine/lib/`, `mlp_engine/bin/`, `mlp_engine/test/`).
+> - **Pasta Compartilhada `output/`**: Localizada na raiz, servirá de repositório comum para os CSVs e JSONs gerados pelo motor MLP (`historico_treinamento.csv`, `metricas_finais.json`, `predicoes_jogadores.csv`).
+> - **Interface Visual Separada (`dashboard/`)**: Desenvolvida após a conclusão de 100% da parte funcional, utilizando Ruby on Rails + TailwindCSS (local), dedicada a consumir os arquivos de `output/`.
+> - **Integrantes do Grupo**: Izabelle Machado Bof, João Pedro Corso de Oliveira, Rafael Rossa.
+> - **Formato de Entrega**: Relatório completo em Markdown (`documentation/relatorio_final.md`) + roteiro para apresentação de slides (`documentation/roteiro_apresentacao_slides.md`).
 

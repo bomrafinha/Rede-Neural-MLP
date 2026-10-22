@@ -15,4 +15,5 @@ Este arquivo define o contexto e as regras para o GitHub Copilot e assistentes i
 2. Toda métrica de avaliação (Matriz de confusão, Acurácia, Precisão, Recall, F1) deve ser calculada manualmente.
 3. Prevenir vazamento de dados: para jogadores transferidos, utilizar apenas as linhas onde `Tm == 'TOT'`.
 4. Tratar o desbalanceamento de classes (~8.3% Good vs ~91.7% Bad) utilizando divisão estratificada e priorizando métricas como Recall e F1-Score em vez de apenas acurácia.
-5. Manter código limpo e modular dentro da pasta `lib/`.
+5. Manter código do motor limpo e modular dentro da subpasta `mlp_engine/` (`mlp_engine/lib/`, `mlp_engine/bin/`, `mlp_engine/test/`).
+6. Gravar arquivos de exportação na pasta compartilhada `output/` na raiz do projeto.
