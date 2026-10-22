@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Audit Dataset",
+      "type": "shell",
+      "command": "ruby -r csv -e 'puts \"Auditando dataset...\"; rows = CSV.read(\"documentation/dataset.csv\", headers: true); puts \"Total linhas: #{rows.size}\"; counts = Hash.new(0); rows.each { |r| counts[r[\"Performance\"]] += 1 }; puts \"Distribuicao: #{counts.inspect}\"'",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Run Tests",
+      "type": "shell",
+      "command": "ruby -Ilib -e 'Dir.glob(\"test/**/*_test.rb\").each { |f| require_relative f }'",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Train Neural Network",
+      "type": "shell",
+      "command": "ruby bin/train.rb",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}
