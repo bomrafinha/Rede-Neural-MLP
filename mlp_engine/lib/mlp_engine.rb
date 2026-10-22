@@ -2,7 +2,7 @@
 
 ##
 # Arquivo Central de Carregamento da Biblioteca MLPEngine.
-# Gerencia os imports e requires relativos de todos os subsistemas da Rede Neural em Ruby Puro.
+# Gerencia os imports e requires relativos de todos os subsistemas da Rede Neural em Ruby.
 #
 
 require_relative 'version'

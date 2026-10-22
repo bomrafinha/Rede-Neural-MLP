@@ -12,12 +12,12 @@ class DashboardController < ApplicationController
     @confusion_matrix = @metrics_data['confusion_matrix'] || {}
     @hyperparameters  = @metrics_data['hyperparameters'] || {}
 
-    # Filtros para lista de jogadores
-    @filter = params[:filter].presence || 'all'
-    @players = filter_players(@predictions, @filter)
+    # Lista completa de jogadores ordenada por probabilidade decrescente
+    @all_players = @predictions.sort_by { |p| -p[:predicted_prob] }
 
-    # Ordenação por probabilidade decrescente
-    @players = @players.sort_by { |p| -p[:predicted_prob] }
+    # Filtro ativo (suporta query param na carga inicial e interatividade via JS)
+    @filter = params[:filter].presence || 'all'
+    @players = filter_players(@all_players, @filter)
   end
 
   ##

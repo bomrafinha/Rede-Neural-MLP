@@ -1,4 +1,4 @@
-# Análise Sequencial Detalhada e Plano de Implementação — Rede Neural MLP em Ruby Puro
+# Análise Sequencial Detalhada e Plano de Implementação — Rede Neural MLP
 
 **Projeto**: Previsão de Desempenho de Atletas da NBA via Perceptron Multicamadas (MLP)  
 **Instituição**: Universidade de Caxias do Sul (UCS)  
@@ -6,7 +6,7 @@
 - Izabelle Machado Bof
 - João Pedro Corso de Oliveira
 - Rafael Rossa  
-**Tecnologia**: Ruby Puro (Standard Library — Ruby 4.0.2 via rbenv)  
+**Tecnologia**: Ruby (Standard Library — Ruby 4.0.2 via rbenv)  
 **Ambientes Alvo**: Linux (Kubuntu 26.04, Fedora 44) e Windows (10 e 11)  
 *Consulte o guia completo de instalação em*: [`documentation/guia_instalacao_e_execucao.md`](guia_instalacao_e_execucao.md)  
 **Restrição Mandatória**: Implementação manual de ponta a ponta sem frameworks ou bibliotecas externas de Machine Learning.
@@ -72,13 +72,13 @@ Distribuição da variável-alvo (Performance):
 
 ---
 
-## 3. Arquitetura Modular do Código em Ruby Puro
+## 3. Arquitetura Modular do Código em Ruby
 
 O projeto será estruturado de forma desacoplada dentro de convenções consagradas:
 
 ```text
 Rede-Neural-MLP/
-├── mlp_engine/                  # Motor da Rede Neural em Ruby Puro
+├── mlp_engine/                  # Motor da Rede Neural em Ruby (Standard Library)
 │   ├── bin/
 │   │   ├── run_audit.rb         # Script rápido de inspeção do dataset
 │   │   ├── train.rb             # Execução principal do pipeline de treinamento
@@ -209,7 +209,7 @@ flowchart TD
 
 ---
 
-### FASE 2: Arquitetura e Modelagem Matemática da MLP em Ruby Puro
+### FASE 2: Arquitetura e Modelagem Matemática da MLP em Ruby
 
 #### Micro-Etapa 2.1: Estruturas de Dados Primitivas para Vetores e Matrizes
 - **Descrição**: Implementar operações de álgebra linear básica utilizando `Array` nativo do Ruby:
@@ -440,7 +440,7 @@ flowchart TD
 
 ## 6. Checklist de Validação Final
 
-- [ ] Todas as operações de cálculo matricial rodam em Ruby puro.
+- [ ] Todas as operações de cálculo matricial rodam em Ruby nativo (Standard Library).
 - [ ] O arquivo `dataset.csv` é lido sem erros e os 57 jogadores transferidos são tratados via `Tm == 'TOT'`.
 - [ ] Os dados de teste nunca vazam para a etapa de treino nem para o cálculo dos limites de normalização.
 - [ ] O gradiente analítico da rede é verificado por teste de diferenças finitas.

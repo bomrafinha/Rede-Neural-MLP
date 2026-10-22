@@ -1,4 +1,4 @@
-# ❓ Perguntas e Dúvidas Técnicas do Projeto — Rede Neural MLP em Ruby Puro
+# ❓ Perguntas e Dúvidas Técnicas do Projeto — Rede Neural MLP
 
 Este documento reúne todas as dúvidas, decisões de modelagem e definições de entrega para alinhamento com a equipe e com os requisitos do professor.
 

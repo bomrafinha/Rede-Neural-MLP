@@ -5,7 +5,7 @@ description: >-
   F1-score, loss progression curves, and threshold tuning manually in pure Ruby.
 ---
 
-# Model Evaluation Metrics Skill (Ruby Puro)
+# Model Evaluation Metrics Skill
 
 Este skill define a implementação e verificação de métricas de avaliação de desempenho para classificação binária sem o uso de bibliotecas prontas.
 

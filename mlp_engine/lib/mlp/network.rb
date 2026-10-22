@@ -11,7 +11,7 @@ require_relative 'optimizers'
 module MLPEngine
   module MLP
     ##
-    # Rede Neural Perceptron Multicamadas (Multi-Layer Perceptron - MLP) em Ruby Puro.
+    # Rede Neural Perceptron Multicamadas (Multi-Layer Perceptron - MLP) em Ruby.
     #
     # Arquitetura Geral:
     # - Camada de Entrada: n_in dimensões (atributos normalizados do jogador).

@@ -1,4 +1,4 @@
-# 🏀 Rede Neural MLP em Ruby Puro: Previsão de Desempenho de Atletas da NBA
+# 🏀 Rede Neural MLP: Previsão de Desempenho de Atletas da NBA
 
 <p align="center">
   <img src="https://img.shields.io/badge/Ruby-4.0.2%2B-red.svg?style=for-the-badge&logo=ruby&logoColor=white" alt="Ruby" />
@@ -28,7 +28,7 @@
 
 ## 🎯 Sobre o Projeto
 
-Este projeto consiste na implementação manual e artesanal de uma **Rede Neural Artificial do tipo Perceptron Multicamadas (Multi-Layer Perceptron — MLP)** desenvolvida em **Ruby puro (Standard Library)**, sem uso de Ruby on Rails e sem qualquer framework ou biblioteca especializada de Machine Learning (como Scikit-Learn, PyTorch, TensorFlow ou Rumale).
+Este projeto consiste na implementação manual e artesanal de uma **Rede Neural Artificial do tipo Perceptron Multicamadas (Multi-Layer Perceptron — MLP)** desenvolvida em **Ruby (Standard Library)**, sem uso de bibliotecas especializadas de Machine Learning (como Scikit-Learn, PyTorch, TensorFlow ou Rumale).
 
 O modelo tem a missão de prever se um jogador de basquete da NBA pertence à categoria **`Good`** (atletas de alto impacto e estrelas da liga) ou **`Bad`** (jogadores com papel secundário ou minutagem reduzida), utilizando estatísticas clássicas e avançadas de jogo (minutos, pontos, rebotes, assistências, aproveitamentos de arremesso, etc.).
 
@@ -36,7 +36,7 @@ O modelo tem a missão de prever se um jogador de basquete da NBA pertence à ca
 
 ## ✨ Principais Destaques
 
-- 🧠 **Engenharia de Machine Learning Artesanal**: Todo o fluxo — desde a combinação linear dos neurônios, funções de ativação, cálculo de gradientes por retropropagação (*backpropagation*) até a descida do gradiente — foi implementado em Ruby puro.
+- 🧠 **Engenharia de Machine Learning Artesanal**: Todo o fluxo — desde a combinação linear dos neurônios, funções de ativação, cálculo de gradientes por retropropagação (*backpropagation*) até a descida do gradiente — foi implementado em Ruby.
 - 🚫 **Zero Dependências Externas de ML**: Respeito estrito aos requisitos acadêmicos da Universidade de Caxias do Sul (UCS) e orientações do professor.
 - 🛡️ **Integridade e Prevenção de Data Leakage**: Tratamento cuidadoso de transferências de atletas no meio da temporada (`Tm == 'TOT'`), impedindo que o mesmo jogador apareça duplicado em treino e teste.
 - ⚖️ **Estratégia para Desbalanceamento Crítico**: Tratamento da proporção assimétrica (~8,3% de positivos) através de **divisão estratificada** e calibração de **limiar de decisão (threshold tuning)**.
@@ -113,7 +113,7 @@ graph LR
 
 ```text
 Rede-Neural-MLP/
-├── mlp_engine/                  # Motor da Rede Neural em Ruby Puro
+├── mlp_engine/                  # Motor da Rede Neural em Ruby (Standard Library)
 │   ├── bin/                     # Scripts executáveis (train.rb, evaluate.rb)
 │   ├── lib/                     # Biblioteca modular (data, mlp, evaluation)
 │   └── test/                    # Testes automatizados unitários
@@ -123,7 +123,7 @@ Rede-Neural-MLP/
 │   ├── predicoes_jogadores.csv  # Previsões individuais dos atletas
 │   ├── modelo_treinado.json     # Pesos e parâmetros serializados para inferência
 │   └── execution.log            # Logs operacionais e diagnóstico de erros
-├── dashboard/                   # Aplicação visual em Ruby on Rails + Tailwind (futura)
+├── dashboard/                   # Aplicação visual em Ruby on Rails + Tailwind
 ├── documentation/               # Documentação analítica, guias e dataset
 │   ├── Definicao.md             # Proposta acadêmica original da disciplina
 │   ├── dataset.csv              # Base de dados oficial dos jogadores da NBA

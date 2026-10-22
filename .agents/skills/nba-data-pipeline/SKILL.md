@@ -5,7 +5,7 @@ description: >-
   the NBA basketball dataset in pure Ruby without external ML libraries.
 ---
 
-# NBA Data Pipeline Skill (Ruby Puro)
+# NBA Data Pipeline Skill
 
 Este skill fornece procedimentos padronizados para ingestão, limpeza, engenharia de atributos e divisão de dados para o dataset da NBA (`dataset.csv`).
 

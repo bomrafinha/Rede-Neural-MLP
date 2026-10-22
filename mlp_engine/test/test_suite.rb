@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 ##
-# Suíte Completa de Testes Unitários do Motor MLP em Ruby Puro.
+# Suíte Completa de Testes Unitários do Motor MLP em Ruby.
 # Executa todos os testes do repositório em sequência e relata o resultado geral.
 #
 # Uso:
@@ -12,7 +12,7 @@ $LOAD_PATH.unshift File.expand_path('../lib', __dir__)
 require_relative 'test_helper'
 
 puts "=================================================================="
-puts "      SUÍTE DE TESTES UNITÁRIOS — MOTOR MLP (RUBY PURO)          "
+puts "          SUÍTE DE TESTES UNITÁRIOS — MOTOR MLP                   "
 puts "=================================================================="
 
 start_time = Process.clock_gettime(Process::CLOCK_MONOTONIC)
@@ -46,7 +46,7 @@ puts "              RELATÓRIO GERAL DA SUÍTE DE TESTES                 "
 puts "=================================================================="
 puts "Tempo total de execução: #{elapsed.round(3)}s"
 if TestHelper.runner.summary
-  puts "\n>>> SUCESSO ABSOLUTO: 100% dos testes passaram com rigor NASA! <<<"
+  puts "\n>>> SUCESSO: 100% dos testes passaram com êxito! <<<"
   exit(0)
 else
   puts "\n>>> FALHA: Alguns testes falharam. Verifique os detalhes acima. <<<"

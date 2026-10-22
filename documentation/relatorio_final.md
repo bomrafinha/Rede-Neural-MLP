@@ -1,4 +1,4 @@
-# Relatório Acadêmico e Técnico — Rede Neural MLP em Ruby Puro
+# Relatório Acadêmico e Técnico — Rede Neural MLP
 ## Previsão e Classificação de Desempenho de Atletas da NBA (`Good` vs `Bad`)
 
 **Autores / Integrantes**:
@@ -8,14 +8,14 @@
 
 **Instituição**: Universidade de Caxias do Sul (UCS)  
 **Disciplina**: Inteligência Artificial / Aprendizado de Máquina  
-**Tecnologias**: Ruby Puro (Standard Library sem frameworks de ML), Ruby on Rails 8, Tailwind CSS  
+**Tecnologias**: Ruby (Standard Library sem frameworks de ML), Ruby on Rails 8, Tailwind CSS  
 **Data**: Outubro de 2026
 
 ---
 
 ## Sumário Executivo
 
-Este projeto apresenta o desenvolvimento completo, matemático e computacional de uma **Rede Neural Artificial Perceptron Multicamadas (Multi-Layer Perceptron - MLP)** implementada **do zero absoluto em Ruby puro**, sem o auxílio de qualquer biblioteca ou framework externo de Machine Learning.
+Este projeto apresenta o desenvolvimento completo, matemático e computacional de uma **Rede Neural Artificial Perceptron Multicamadas (Multi-Layer Perceptron - MLP)** implementada **do zero absoluto em Ruby**, sem o auxílio de qualquer biblioteca ou framework externo de Machine Learning.
 
 O modelo foi projetado para resolver o problema de classificação binária supervisionada de atletas da NBA na temporada 2022-23 em duas categorias de desempenho:
 - **`Good` (Classe Positiva / Elite)**: Atletas de alto rendimento, protagonistas de franquias e líderes estatísticos (~8,3% a 9,6% da base).
@@ -86,7 +86,7 @@ $$\text{Topologia: } 31 \to 16 \to 8 \to 1$$
 A inicialização inadequada de pesos causa o desvanecimento (*vanishing*) ou a explosão (*exploding*) dos gradientes em redes profundas. Foram implementadas duas técnicas canônicas:
 1. **Inicialização He Normal (para camadas ReLU)**:
    $$w_{ij} \sim \mathcal{N}\left(0, \sqrt{\frac{2}{n_{in}}}\right)$$
-   Amostrada em Ruby puro utilizando a **Transformada de Box-Muller**:
+   Amostrada em Ruby utilizando a **Transformada de Box-Muller**:
    $$z_0 = \sqrt{-2 \ln(u_1)} \cos(2\pi u_2)$$
 2. **Inicialização Xavier / Glorot Uniforme (para camadas Sigmoide e Tanh)**:
    $$w_{ij} \sim \mathcal{U}\left(-\sqrt{\frac{6}{n_{in} + n_{out}}}, \sqrt{\frac{6}{n_{in} + n_{out}}}\right)$$
@@ -130,7 +130,7 @@ A regra da cadeia calcula as derivadas parciais do erro em relação a todos os 
    $$\frac{\partial L}{\partial W_{ji}^{(l)}} = \delta_j^{(l)} \cdot a_i^{(l-1)}, \quad \frac{\partial L}{\partial b_j^{(l)}} = \delta_j^{(l)}$$
 
 ### 3.3 Verificação Numérica de Gradientes (*Gradient Checking*)
-Para certificar a corretude matemática absoluta de cada derivada implementada (padrão de assertividade "Nível NASA"), desenvolveu-se o teste de diferenças finitas centrais em `mlp_engine/test/mlp/gradient_check_test.rb`:
+Para certificar a corretude matemática analítica de cada derivada implementada, desenvolveu-se o teste de diferenças finitas centrais em `mlp_engine/test/mlp/gradient_check_test.rb`:
 $$\frac{\partial L}{\partial \theta} \approx \frac{L(\theta + \epsilon) - L(\theta - \epsilon)}{2\epsilon}, \quad \epsilon = 10^{-6}$$
 O erro relativo $\frac{|g_{analitico} - g_{numerico}|}{\max(|g_{analitico}|, |g_{numerico}|)}$ obtido em todas as combinações de camadas e funções de perda foi de **$2,27 \times 10^{-9}$ a $9,52 \times 10^{-9}$**, substancialmente inferior ao teto de tolerância exigido de $10^{-5}$.
 
@@ -208,7 +208,7 @@ A análise de sensibilidade e magnitude dos pesos da primeira camada (`FeatureIm
 ## 6. Arquitetura da Solução e Painel Visual
 
 O projeto foi dividido em duas camadas desacopladas:
-- **`mlp_engine/`**: Motor matemático autônomo em Ruby puro (Standard Library).
+- **`mlp_engine/`**: Motor matemático autônomo em Ruby (Standard Library).
 - **`output/`**: Diretório compartilhado com artefatos estruturados (`historico_treinamento.csv`, `metricas_finais.json`, `predicoes_jogadores.csv`, `modelo_treinado.json`, `execution.log`).
 - **`dashboard/`**: Aplicação visual desenvolvida em Ruby on Rails 8 + Tailwind CSS. Equipada com um **File Observer** via polling de assinatura MD5 em `/status`, a interface monitora o diretório `output/` e atualiza automaticamente gráficos, tabelas e cards em tempo real sempre que um novo treinamento é disparado, sem demandar recarregamento manual da página pelo usuário.
 
@@ -216,7 +216,7 @@ O projeto foi dividido em duas camadas desacopladas:
 
 ## 7. Conclusão Final
 
-A implementação da Rede Neural MLP em Ruby puro cumpriu rigorosamente 100% dos requisitos estipulados pelo professor e pelos padrões operacionais do projeto:
+A implementação da Rede Neural MLP cumpriu rigorosamente 100% dos requisitos estipulados pelo professor e pelos padrões operacionais do projeto:
 - **Zero frameworks externos de Machine Learning**;
 - **Corretude matemática analítica validada por Gradient Checking com erro $< 10^{-8}$**;
 - **25.299 asserções de testes unitários executadas e aprovadas com 100% de sucesso**;

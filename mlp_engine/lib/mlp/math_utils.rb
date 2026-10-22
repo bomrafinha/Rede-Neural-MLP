@@ -5,11 +5,10 @@ require_relative '../errors'
 module MLPEngine
   module MLP
     ##
-    # Módulo de utilitários matemáticos e de álgebra linear primitiva em Ruby puro.
+    # Módulo de utilitários matemáticos e de álgebra linear em Ruby.
     #
-    # Todos os cálculos são desenvolvidos artesanalmente sem dependências externas,
-    # utilizando Arrays nativos do Ruby e protegidos por funções de estabilidade numérica
-    # (safe_exp, safe_log, clamp, assert_finite!).
+    # Todos os cálculos são desenvolvidos utilizando a biblioteca padrão do Ruby,
+    # protegidos por rotinas de estabilidade numérica (safe_exp, safe_log, clamp, assert_finite!).
     #
     module MathUtils
       EPSILON = 1e-15
@@ -53,7 +52,7 @@ module MLPEngine
       end
 
       ##
-      # Asserção defensiva "Nível NASA": verifica se um escalar, vetor ou matriz
+      # Asserção defensiva: verifica se um escalar, vetor ou matriz
       # contém apenas números finitos (sem NaN e sem Infinity).
       # Lança NumericalInstabilityError caso qualquer anomalia seja detectada.
       # @param numbers [Numeric, Array] Valor ou coleção de valores a verificar.

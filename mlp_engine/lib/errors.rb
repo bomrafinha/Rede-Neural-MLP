@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 ##
-# Módulo principal da Rede Neural MLP em Ruby Puro.
+# Módulo principal da Rede Neural MLP em Ruby.
 # Este arquivo define a hierarquia de exceções customizadas para garantir
 # tratamento robusto de erros e mensagens ricas em contexto operacional e matemático.
 #

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 ##
-# Helper de testes em Ruby Puro (Zero Dependências Externas).
+# Helper de testes em Ruby (Zero Dependências Externas).
 # Fornece asserções matemáticas e primitivas para toda a suíte de testes do motor MLP.
 #
 

@@ -1,9 +1,9 @@
-# Diretrizes de Desenvolvimento em Ruby Puro
+# Diretrizes de Desenvolvimento em Ruby
 
 Este guia define as boas práticas para o código Ruby deste projeto.
 
 ## 1. Princípios de Arquitetura
-- **Simplicidade (KISS)**: Ruby Puro sem Rails e sem bibliotecas de ML pesadas.
+- **Simplicidade (KISS)**: Ruby (Standard Library) sem bibliotecas externas de Machine Learning.
 - **Responsabilidade Única (SRP)**: Cada classe deve ser responsável por uma tarefa bem definida (ex: cálculo de ativação isolado da representação de camada).
 - **Legibilidade e Idiomática**:
   - Prefira blocos funcionais (`map`, `reduce`/`inject`, `select`, `each_with_index`) a loops imperativos `for` e `while`, exceto em laços de treinamento onde performance de época exigir medição direta.
@@ -13,7 +13,7 @@ Este guia define as boas práticas para o código Ruby deste projeto.
 ## 2. Aritmética e Performance Numérica
 - Para cálculos de somatório ponderado em arrays:
   ```ruby
-  # Eficiente e limpo em Ruby puro:
+  # Eficiente e limpo em Ruby:
   def dot_product(vec_a, vec_b)
     vec_a.zip(vec_b).sum { |a, b| a * b }
   end
@@ -34,7 +34,7 @@ Este guia define as boas práticas para o código Ruby deste projeto.
 ## 3. Estrutura de Diretórios Recomendada
 ```text
 .
-├── mlp_engine/              # Motor da Rede Neural em Ruby Puro
+├── mlp_engine/              # Motor da Rede Neural em Ruby (Standard Library)
 │   ├── bin/                 # Scripts executáveis de linha de comando
 │   │   ├── train.rb
 │   │   └── evaluate.rb
@@ -43,7 +43,7 @@ Este guia define as boas práticas para o código Ruby deste projeto.
 │   │   ├── data/            # Carregamento e tratamento de dados NBA
 │   │   └── evaluation/      # Métricas e matriz de confusão
 │   └── test/                # Testes automatizados unitários
-├── dashboard/               # Interface visual dedicada (Rails + Tailwind, futura)
+├── dashboard/               # Interface visual dedicada (Rails + Tailwind)
 ├── output/                  # Pasta compartilhada na raiz (CSVs e JSONs gerados)
 ├── documentation/           # Documentação do projeto, dataset e relatórios
 └── .agents/                 # Skills e regras para Antigravity e assistentes
@@ -71,7 +71,7 @@ O código deve ser autodescritivo e didático. Toda pessoa, mesmo sem experiênc
   ```
 - **Comentários de Fluxo**: Em transformações de matrizes e vetores, documentar as dimensões (ex: `# [batch_size, input_dim] x [input_dim, output_dim] -> [batch_size, output_dim]`).
 
-## 5. Padrão de Confiabilidade "Nível NASA" e Checklist
+## 5. Padrão de Confiabilidade e Rigor Matemático
 - **Tolerância Zero a Flakiness**: Toda computação pseudo-aleatória deve receber um gerador instanciado com `Random.new(seed)`.
 - **Checagens de Sanidade**: Adicione `assert_finite!` para detectar imediatamente `NaN` ou `Infinity`.
 - **Acompanhamento no Checklist**: A cada micro-passo concluído, marcar `- [x]` no arquivo `documentation/checklist_tarefas_implementacao.md`. Nunca apagar itens da lista.
@@ -101,3 +101,7 @@ O código deve ser autodescritivo e didático. Toda pessoa, mesmo sem experiênc
   - `WARN`: Casos anômalos não-críticos (ex: classes com poucas amostras, limiares atípicos).
   - `ERROR` e `FATAL`: Detalhes de exceções capturadas com mensagens contextuais e stack traces.
 - **Captura e Enriquecimento Contextual**: Em blocos `begin/rescue`, sempre logar o erro e relançar com o contexto operacional (ex: linha da base, época ou dimensão da camada). Nunca engolir exceções com `rescue nil`.
+
+## 7. Diretriz de Redação e Tom de Comunicação
+É terminantemente proibido utilizar expressões pretensiosas ou desproporcionais como "Ruby Puro", "Nível NASA" ou "Padrão NASA" nos códigos-fonte, comentários, relatórios, apresentações ou interfaces. O projeto utiliza a Standard Library do Ruby e verificação analítica rigorosa, mas isso deve ser descrito de forma sóbria, objetiva e profissional.
+
