@@ -217,7 +217,12 @@ Este documento é a **fonte da verdade operacional** para o desenvolvimento do p
   - `hyperparameters`: `epochs`, `learning_rate`, `topology`, `loss_function`.
 - [ ] 11.4. Exportar `output/predicoes_jogadores.csv` contendo:
   `Player,Tm,Pos,PTS,MP,Real_Performance,Predicted_Probability,Predicted_Class,Correct`.
-- [ ] 11.5. Validar que todos os arquivos CSV e JSON gerados em `output/` estão válidos e podem ser lidos sem erro de sintaxe.
+- [ ] 11.5. Exportar `output/modelo_treinado.json` contendo:
+  - Topologia da rede (`[input_size, hidden_sizes..., output_size]`).
+  - Matrizes completas de pesos sinápticos e vetores de bias de cada camada.
+  - Parâmetros estatísticos de normalização (`min_values` e `max_values` por feature) para permitir inferência imediata em novos dados sem re-treino.
+- [ ] 11.6. Implementar métodos `Network#save_json(filepath)` e `Network.load_json(filepath)` com testes unitários em `mlp_engine/test/mlp/serialization_test.rb`.
+- [ ] 11.7. Validar que todos os arquivos CSV e JSON gerados em `output/` estão íntegros e podem ser lidos sem erro de sintaxe.
 
 ---
 
@@ -292,7 +297,11 @@ Este documento é a **fonte da verdade operacional** para o desenvolvimento do p
   - Destaque visual para estrelas classificadas como `Good` e casos limítrofes.
 - [ ] 15.7. Criar tela de **Calibração de Limiar (Threshold)**:
   - Slider ou seletor dinâmico que recalcula as métricas visuais conforme o limiar se altera.
-- [ ] 15.8. Validar a execução local do Rails (`bin/dev` ou `rails server`) rodando em `http://localhost:3000`.
+- [ ] 15.8. Implementar **File Observer / Monitor de Arquivos em `output/`**:
+  - Criar mecanismo de observação (via Stimulus com polling inteligente de `mtime`/checksum ou Turbo Streams) que monitora modificações em `../output/historico_treinamento.csv`, `../output/metricas_finais.json` e `../output/predicoes_jogadores.csv`.
+- [ ] 15.9. Implementar **Atualização Reativa em Tempo Real**:
+  - Atualizar automaticamente gráficos, cards de métricas e tabelas na tela do navegador assim que novos arquivos forem gravados em `output/` (sem exigir recarregamento manual da página pelo usuário).
+- [ ] 15.10. Validar a execução local do Rails (`bin/dev` ou `rails server`) rodando em `http://localhost:3000` e testar a atualização reativa disparada por um novo treinamento.
 
 ---
 

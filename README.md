@@ -41,7 +41,7 @@ O modelo tem a missão de prever se um jogador de basquete da NBA pertence à ca
 - 🛡️ **Integridade e Prevenção de Data Leakage**: Tratamento cuidadoso de transferências de atletas no meio da temporada (`Tm == 'TOT'`), impedindo que o mesmo jogador apareça duplicado em treino e teste.
 - ⚖️ **Estratégia para Desbalanceamento Crítico**: Tratamento da proporção assimétrica (~8,3% de positivos) através de **divisão estratificada** e calibração de **limiar de decisão (threshold tuning)**.
 - 💻 **Suporte Multiplataforma**: Compatível e testado para **Linux (Kubuntu 26.04, Fedora 44)** com `rbenv` e **Windows (10 e 11)** nativo ou via WSL2.
-- 📊 **Exportação CSV & Interface Visual Dedicada**: Históricos de perdas e métricas salvos em CSV para fácil plotagem externa; após 100% da parte funcional concluída, uma interface visual dedicada será desenvolvida em pasta separada.
+- 📊 **Exportação CSV & Dashboard Reativo (Rails + Tailwind)**: Históricos e métricas gravados em `output/`; interface visual dedicada em `dashboard/` com **File Observer** que atualiza gráficos, matriz de confusão e tabelas automaticamente em tempo real sempre que um novo treino for executado.
 - 🤖 **Pronto para IA e Pair Programming**: Estruturado com regras, skills e instruções compatíveis nativamente com **Antigravity** e **VS Code** (GitHub Copilot, Cursor, etc.).
 
 ---
@@ -120,7 +120,9 @@ Rede-Neural-MLP/
 ├── output/                      # Pasta compartilhada na raiz (CSVs e JSONs para a interface)
 │   ├── historico_treinamento.csv # Histórico de perdas e acurácias
 │   ├── metricas_finais.json     # Matriz de confusão e métricas
-│   └── predicoes_jogadores.csv  # Previsões individuais dos atletas
+│   ├── predicoes_jogadores.csv  # Previsões individuais dos atletas
+│   ├── modelo_treinado.json     # Pesos e parâmetros serializados para inferência
+│   └── execution.log            # Logs operacionais e diagnóstico de erros
 ├── dashboard/                   # Aplicação visual em Ruby on Rails + Tailwind (futura)
 ├── documentation/               # Documentação analítica, guias e dataset
 │   ├── Definicao.md             # Proposta acadêmica original da disciplina

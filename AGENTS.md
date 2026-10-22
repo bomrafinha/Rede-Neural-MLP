@@ -91,7 +91,7 @@ O repositório é desacoplado em módulos independentes na raiz:
   - `mlp_engine/bin/`: Scripts executáveis (`train.rb`, `evaluate.rb`).
   - `mlp_engine/test/`: Testes unitários com Ruby puro sem frameworks externos.
 - **`output/`**: Pasta compartilhada na raiz do projeto onde o motor gera os CSVs e JSONs consumidos pela camada visual (`historico_treinamento.csv`, `metricas_finais.json`, `predicoes_jogadores.csv`).
-- **`dashboard/` (ou `web_dashboard/`)**: Aplicação visual futura independente em Ruby on Rails + TailwindCSS (local), dedicada unicamente a ler os resultados de `output/`.
+- **`dashboard/` (ou `web_dashboard/`)**: Aplicação visual futura independente em Ruby on Rails + TailwindCSS (local), dedicada a ler os resultados de `output/` e equipada com um **File Observer** para atualização automática reativa da tela sempre que novos arquivos forem gerados pelo motor.
 
 ### 3.1. Performance e Eficiência Numérica
 - Em Ruby, iterações excessivas em loops aninhados podem ser lentas. Utilize operações vetorizadas eficientes em `Array#map`, `Array#zip` e `inject(:+)`.

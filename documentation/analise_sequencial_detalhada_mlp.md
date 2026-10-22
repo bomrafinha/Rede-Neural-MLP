@@ -107,7 +107,9 @@ Rede-Neural-MLP/
 ├── output/                      # Pasta compartilhada na raiz (CSVs e JSONs para a interface)
 │   ├── historico_treinamento.csv # Época, loss de treino, loss de validação, acurácia
 │   ├── metricas_finais.json     # Métricas consolidadas e matriz de confusão
-│   └── predicoes_jogadores.csv  # Predições individuais dos atletas
+│   ├── predicoes_jogadores.csv  # Predições individuais dos atletas
+│   ├── modelo_treinado.json     # Pesos, biases e parâmetros de normalização serializados
+│   └── execution.log            # Registro operacional completo e diagnóstico de falhas
 ├── dashboard/                   # Aplicação visual independente em Ruby on Rails + Tailwind (futura)
 ├── documentation/               # Documentação acadêmica, guias e dataset
 │   ├── Definicao.md             # Especificação original do trabalho acadêmico
@@ -401,9 +403,11 @@ flowchart TD
 - **Descrição**: Gravar o progresso de cada época (época, perda de treino, perda de validação, acurácia de treino, acurácia de validação) em um arquivo estruturado `output/historico_treinamento.csv`. Isso permite carregar e plotar os dados externamente de maneira descomplicada e independente.
 - **Critério de Aceitação**: Arquivo CSV gerado a cada ciclo de treino completo com formato tabular consistente.
 
-#### Micro-Etapa 10.2: Interface Visual Separada (Fase Pós-100% Funcional)
-- **Descrição**: Conforme acordado, após o núcleo funcional da MLP e todo o pipeline matemático estar 100% implementado, testado e validado, será desenvolvida uma interface visual dedicada em uma pasta separada dentro do projeto (ex: `frontend/` ou `web/`), mantendo o núcleo da rede neural desacoplado e limpo.
-- **Critério de Aceitação**: Diretório dedicado e independente para a camada visual sem misturar com o motor matemático de `lib/`.
+#### Micro-Etapa 10.2: Interface Visual Separada (Fase Pós-100% Funcional) com File Observer
+- **Descrição**: Desenvolvida em uma pasta separada na raiz (`dashboard/`) utilizando Ruby on Rails + TailwindCSS (local). A aplicação contará com um **File Observer / Monitor de Arquivos**:
+  - Monitora a pasta compartilhada `output/` para detectar quando novos treinamentos são concluídos ou novos arquivos gerados (`historico_treinamento.csv`, `metricas_finais.json`, `predicoes_jogadores.csv`).
+  - Atualiza automaticamente os gráficos, cards e tabelas na tela via Turbo Streams ou Stimulus sem necessidade de recarregamento manual pelo usuário.
+- **Critério de Aceitação**: Diretório dedicado e independente para a camada visual com sincronização reativa em tempo real com `output/`.
 
 #### Micro-Etapa 10.3: Relatório Descritivo Final em Markdown (`relatorio_final.md`)
 - **Descrição**: Redigir o documento de entrega acadêmica contendo os 5 itens exigidos pelo professor na especificação:
