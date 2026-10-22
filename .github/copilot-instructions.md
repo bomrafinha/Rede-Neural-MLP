@@ -15,4 +15,9 @@ Este arquivo define o contexto e as regras para o GitHub Copilot e assistentes i
 2. Toda métrica de avaliação (Matriz de confusão, Acurácia, Precisão, Recall, F1) deve ser calculada manualmente.
 3. Prevenir vazamento de dados: para jogadores transferidos, utilizar apenas as linhas onde `Tm == 'TOT'`.
 4. Tratar o desbalanceamento de classes (~8.3% Good vs ~91.7% Bad) utilizando divisão estratificada e priorizando métricas como Recall e F1-Score em vez de apenas acurácia.
-5. Manter código limpo e modular dentro da pasta `lib/`.
+5. Manter código do motor limpo e modular dentro da subpasta `mlp_engine/` (`mlp_engine/lib/`, `mlp_engine/bin/`, `mlp_engine/test/`).
+6. Gravar arquivos de exportação na pasta compartilhada `output/` na raiz do projeto.
+7. Padrão de Confiabilidade "Nível NASA": máxima assertividade matemática, sementes fixas para reprodutibilidade, proteção contra overflow/underflow (`safe_exp`, `safe_log`) e verificação de gradientes por diferenças finitas.
+8. Documentação Didática Completa: código ricamente documentado com docstrings explicando o "porquê", as fórmulas matemáticas e o fluxo passo a passo de modo acessível para quem não conhece Ruby.
+9. Gestão de Checklist: marcar progressivamente `- [x]` no arquivo `documentation/checklist_tarefas_implementacao.md` sem nunca remover ou apagar itens.
+10. Sistema de Logs de Execução e Exceções: Registrar todo o progresso operacional (carregamento de dados, evolução do treino, métricas) e erros/exceções com `Logger` no arquivo `output/execution.log` e console.

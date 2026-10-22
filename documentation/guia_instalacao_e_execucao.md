@@ -161,18 +161,18 @@ puts "Distribuição das classes: #{counts.inspect}"
 '
 ```
 
-### Passo 5.3: Executar a Suíte de Testes
+### Passo 5.3: Executar a Suíte de Testes do Motor MLP
 Para rodar os testes unitários sem dependências externas:
 ```bash
-ruby -Ilib test/test_suite.rb
+ruby -Imlp_engine/lib mlp_engine/test/test_suite.rb
 # ou individualmente:
-ruby -Ilib test/data_test.rb
-ruby -Ilib test/math_test.rb
+ruby -Imlp_engine/lib mlp_engine/test/data_test.rb
+ruby -Imlp_engine/lib mlp_engine/test/math_test.rb
 ```
 
 ### Passo 5.4: Executar o Treinamento da Rede Neural
 ```bash
-ruby bin/train.rb
+ruby mlp_engine/bin/train.rb
 ```
 O script de treinamento:
 - Realizará a limpeza das transferências (`Tm == 'TOT'`) e tratamento de nulos;
@@ -180,7 +180,10 @@ O script de treinamento:
 - Normalizará as variáveis com Min-Max scaling baseado no treino;
 - Executará o ciclo de Forward e Backpropagation;
 - Exibirá a perda de treino e teste por época;
-- **Exportará o histórico para CSV**: `output/historico_treinamento.csv` contendo as colunas `epoch,train_loss,val_loss,train_acc,val_acc`.
+- **Exportará os resultados para a pasta compartilhada `output/` na raiz**:
+  - `output/historico_treinamento.csv`: evolução de perdas e acurácias por época;
+  - `output/metricas_finais.json`: matriz de confusão e métricas consolidadas;
+  - `output/predicoes_jogadores.csv`: predições detalhadas por atleta para consumo da futura aplicação visual Rails em `dashboard/`.
 
 ### Passo 5.5: Executar pelo VS Code
 Se abrir o projeto no VS Code (`code .`), pressione `Ctrl+Shift+P` (ou `F1`), selecione `Tasks: Run Task` e escolha:

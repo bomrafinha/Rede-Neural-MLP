@@ -41,7 +41,7 @@ O modelo tem a missão de prever se um jogador de basquete da NBA pertence à ca
 - 🛡️ **Integridade e Prevenção de Data Leakage**: Tratamento cuidadoso de transferências de atletas no meio da temporada (`Tm == 'TOT'`), impedindo que o mesmo jogador apareça duplicado em treino e teste.
 - ⚖️ **Estratégia para Desbalanceamento Crítico**: Tratamento da proporção assimétrica (~8,3% de positivos) através de **divisão estratificada** e calibração de **limiar de decisão (threshold tuning)**.
 - 💻 **Suporte Multiplataforma**: Compatível e testado para **Linux (Kubuntu 26.04, Fedora 44)** com `rbenv` e **Windows (10 e 11)** nativo ou via WSL2.
-- 📊 **Exportação CSV & Interface Visual Dedicada**: Históricos de perdas e métricas salvos em CSV para fácil plotagem externa; após 100% da parte funcional concluída, uma interface visual dedicada será desenvolvida em pasta separada.
+- 📊 **Exportação CSV & Dashboard Reativo (Rails + Tailwind)**: Históricos e métricas gravados em `output/`; interface visual dedicada em `dashboard/` com **File Observer** que atualiza gráficos, matriz de confusão e tabelas automaticamente em tempo real sempre que um novo treino for executado.
 - 🤖 **Pronto para IA e Pair Programming**: Estruturado com regras, skills e instruções compatíveis nativamente com **Antigravity** e **VS Code** (GitHub Copilot, Cursor, etc.).
 
 ---
@@ -113,30 +113,33 @@ graph LR
 
 ```text
 Rede-Neural-MLP/
-├── AGENTS.md                  # Diretrizes universais para assistentes de IA
-├── GEMINI.md                  # Configurações de contexto para Google Antigravity
-├── README.md                  # Este arquivo de apresentação e guia
-├── .agents/                   # Sistema de Customização do Antigravity
-│   ├── rules/                 # Regras de código Ruby e integridade de dados
-│   └── skills/                # Skills modulares (Pipeline, MLP Engine, Métricas)
-├── .github/                   # Instruções específicas para GitHub Copilot
+├── mlp_engine/                  # Motor da Rede Neural em Ruby Puro
+│   ├── bin/                     # Scripts executáveis (train.rb, evaluate.rb)
+│   ├── lib/                     # Biblioteca modular (data, mlp, evaluation)
+│   └── test/                    # Testes automatizados unitários
+├── output/                      # Pasta compartilhada na raiz (CSVs e JSONs para a interface)
+│   ├── historico_treinamento.csv # Histórico de perdas e acurácias
+│   ├── metricas_finais.json     # Matriz de confusão e métricas
+│   ├── predicoes_jogadores.csv  # Previsões individuais dos atletas
+│   ├── modelo_treinado.json     # Pesos e parâmetros serializados para inferência
+│   └── execution.log            # Logs operacionais e diagnóstico de erros
+├── dashboard/                   # Aplicação visual em Ruby on Rails + Tailwind (futura)
+├── documentation/               # Documentação analítica, guias e dataset
+│   ├── Definicao.md             # Proposta acadêmica original da disciplina
+│   ├── dataset.csv              # Base de dados oficial dos jogadores da NBA
+│   ├── guia_instalacao_e_execucao.md # Guia completo para Linux e Windows
+│   └── analise_sequencial_detalhada_mlp.md # Planejamento micro-granular
+├── .agents/                     # Sistema de Customização do Antigravity
+│   ├── rules/                   # Regras de código Ruby e integridade de dados
+│   └── skills/                  # Skills modulares (Pipeline, MLP Engine, Métricas)
+├── .github/                     # Instruções específicas para GitHub Copilot
 │   └── copilot-instructions.md
-├── .vscode/                   # Configurações e tarefas de execução no VS Code
+├── .vscode/                     # Configurações e tarefas de execução no VS Code
 │   ├── settings.json
 │   └── tasks.json
-├── bin/                       # Scripts executáveis de linha de comando
-│   ├── run_audit.rb           # Auditoria e diagnóstico rápido do dataset
-│   ├── train.rb               # Treinamento da rede neural
-│   └── evaluate.rb            # Avaliação de métricas e calibração de limiar
-├── lib/                       # Biblioteca modular em Ruby Puro
-│   ├── data/                  # Ingestão, sanitização, encoding e split estratificado
-│   ├── mlp/                   # Motor matemático da rede (Forward, Backprop, Ativações)
-│   └── evaluation/            # Matriz de confusão manual e métricas
-├── test/                      # Testes automatizados (Minitest/unitários puros)
-└── documentation/             # Documentos analíticos e especificações acadêmicas
-    ├── Definicao.md           # Proposta acadêmica original da disciplina
-    ├── dataset.csv            # Base de dados dos jogadores da NBA
-    └── analise_sequencial_detalhada_mlp.md # Planejamento micro-granular de implementação
+├── AGENTS.md                    # Diretrizes universais para assistentes de IA
+├── GEMINI.md                    # Configurações de contexto para Google Antigravity
+└── README.md                    # Este arquivo de apresentação e guia
 ```
 
 ---
@@ -225,10 +228,9 @@ O repositório foi construído para máxima ergonomia ao programar em par com as
 
 ## 📚 Documentação e Planejamento
 
-Para consultar o plano sequencial micro-discriminado de implementação, consulte o documento:
-👉 **[`documentation/analise_sequencial_detalhada_mlp.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/analise_sequencial_detalhada_mlp.md)**
-
-Nele estão detalhadas as 10 fases do projeto, fórmulas matemáticas, critérios de aceitação e os passos para a apresentação acadêmica final.
+- 👉 **[`documentation/analise_sequencial_detalhada_mlp.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/analise_sequencial_detalhada_mlp.md)**: Detalhamento teórico das fases, fórmulas matemáticas e critérios de aceitação.
+- 👉 **[`documentation/checklist_tarefas_implementacao.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/checklist_tarefas_implementacao.md)**: Checklist atômico de acompanhamento das micro-tarefas (marcado progressivamente pelo agente até a conclusão total).
+- 👉 **[`documentation/guia_instalacao_e_execucao.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/guia_instalacao_e_execucao.md)**: Guia completo para instalação do Ruby (Kubuntu, Fedora, Windows) e execução dos scripts.
 
 ---
 

@@ -41,21 +41,64 @@ Toda a dinâmica da rede neural deve ser desenvolvida manualmente:
 - **Valores Nulos e Formatação Mista**:
   - Existem colunas com formatação brasileira (vírgula como decimal, ex: `FG%.1`) e divisões por zero que geram nulos (ex: `FT%` quando `FTA == 0`). O pipeline de dados deve tratar isso explicitamente.
 
+### 2.4. Rigor e Assertividade "Nível NASA"
+- **Corretude Matemática Absoluta**: Toda fórmula (Forward, Backprop, MSE, BCE, Sigmoide, ReLU, Métricas) deve ser implementada com rigor milimétrico e verificada analiticamente.
+- **Programação Defensiva**:
+  - Proteger operações exponenciais com *clamping* contra estouro de ponto flutuante (`safe_exp`).
+  - Adicionar constantes minúsculas ($\epsilon = 10^{-15}$) em divisões e logaritmos (`safe_log`).
+  - Implementar validações de invariantes (`assert_finite!`, checagem de dimensões de vetores/matrizes).
+- **Determinismo e Reprodutibilidade**:
+  - Nenhuma operação pseudo-aleatória deve rodar solta sem uma semente configurável (`Random.new(seed)`).
+- **Validação Cruzada de Gradientes**:
+  - O algoritmo de retropropagação deve ser rigorosamente comparado contra aproximações numéricas por diferenças finitas (*Gradient Checking* com erro $< 10^{-5}$).
+
+### 2.5. Código Didático e Documentação Completa do Fonte
+- Todo o código-fonte deve ser **profusamente documentado em português**:
+  - Cada classe, módulo e método deve possuir docstrings explicando: o propósito da rotina, seus parâmetros esperados, o tipo de retorno e a fórmula matemática envolvida.
+  - As transformações de matrizes e vetores devem conter comentários explicativos passo a passo para que **qualquer pessoa, mesmo sem conhecimento prévio em Ruby**, consiga entender exatamente o que está acontecendo e por quê.
+
+### 2.6. Controle Rigoroso de Tarefas (Checklist Operacional)
+- O arquivo [`documentation/checklist_tarefas_implementacao.md`](file:///home/rafael.rossa/Projetos/Rede-Neural-MLP/documentation/checklist_tarefas_implementacao.md) contém a lista atômica de todas as micro-tarefas do projeto.
+- **Regra Mandatória**: A cada micro-passo concluído e validado, o agente **DEVE marcar o item como realizado (`- [x]`)** no arquivo.
+- ⛔ **PROIBIDO APAGAR OU REMOVER ITENS DO CHECKLIST**. O histórico deve ser preservado do início ao fim.
+
+### 2.7. Tratamento Robusto de Exceções e Sistema de Logs
+- **Hierarquia Própria de Exceções**:
+  - Criar classes de erro específicas herdando de `StandardError` (ex: `MLPEngine::Error`, `DataValidationError`, `DimensionMismatchError`, `NumericalInstabilityError`).
+  - Cada exceção deve conter mensagens claras, ricas em contexto (dimensões esperadas vs recebidas, valores anômalos detectados, índice da linha ou camada).
+- **Sistema Estruturado de Logs de Execução e Erro**:
+  - Utilizar a biblioteca padrão `Logger` do Ruby (`require 'logger'`).
+  - **Rastreamento Operacional Completo (`INFO` / `DEBUG`)**:
+    - Logar marcos do pipeline: carregamento do dataset, contagem de registros, descarte de nulos, filtro `TOT`, proporções da divisão estratificada.
+    - Logar parâmetros da arquitetura inicializada (topologia, semente aleatória, função de ativação, função de perda).
+    - Logar evolução periódica das épocas de treino (época, perda de treino, perda de validação, tempo de época).
+    - Logar resultados das métricas finais e limiar ótimo selecionado.
+    - Logar geração e salvamento dos arquivos em `output/`.
+  - **Diagnóstico e Falhas (`WARN` / `ERROR` / `FATAL`)**:
+    - Logar anomalias detectadas, saturação precoce de ativações ou desvios de convergência.
+    - Logar stack traces e contexto completo de exceções antes de falhar de forma graciosa.
+  - Gravar todos os logs de execução e erros no arquivo dedicado: `output/execution.log` e transmitir eventos essenciais ao console.
+
 ---
 
-## 3. Padrões de Código e Arquitetura Ruby
+## 3. Padrões de Código e Arquitetura do Repositório
 
-- **Orientação a Objetos Limpa e Modular**:
-  - `lib/mlp/`: Modelos matemáticos da rede (`Network`, `Layer`, `Neuron`, `Activations`, `Losses`).
-  - `lib/data/`: Pipeline de dados (`CsvLoader`, `Cleaner`, `Encoder`, `Normalizer`, `Splitter`).
-  - `lib/evaluation/`: Avaliação e métricas (`ConfusionMatrix`, `Metrics`, `Reporter`).
-  - `bin/`: Scripts executáveis (`train.rb`, `evaluate.rb`, `predict.rb`).
-  - `test/` ou `spec/`: Testes unitários com Minitest ou RSpec puro.
-- **Performance e Eficiência Numérica**:
-  - Em Ruby, iterações excessivas em loops aninhados podem ser lentas. Utilize operações vetorizadas eficientes em `Array#map`, `Array#zip` e `inject(:+)`.
-  - Adicione pequenas constantes ($\epsilon = 10^{-15}$) em cálculos logarítmicos e divisões para prevenir `NaN` e `Infinity`.
-- **Reprodutibilidade**:
-  - Toda inicialização pseudo-aleatória deve aceitar uma semente (`seed`) configurável (ex: `Random.new(42)`).
+O repositório é desacoplado em módulos independentes na raiz:
+- **`mlp_engine/`**: Subpasta dedicada ao motor de Rede Neural em Ruby Puro:
+  - `mlp_engine/lib/mlp/`: Modelos matemáticos da rede (`Network`, `Layer`, `Neuron`, `Activations`, `Losses`).
+  - `mlp_engine/lib/data/`: Pipeline de dados (`Cleaner`, `Encoder`, `Normalizer`, `Splitter`).
+  - `mlp_engine/lib/evaluation/`: Avaliação e métricas (`ConfusionMatrix`, `Metrics`, `Reporter`).
+  - `mlp_engine/bin/`: Scripts executáveis (`train.rb`, `evaluate.rb`).
+  - `mlp_engine/test/`: Testes unitários com Ruby puro sem frameworks externos.
+- **`output/`**: Pasta compartilhada na raiz do projeto onde o motor gera os CSVs e JSONs consumidos pela camada visual (`historico_treinamento.csv`, `metricas_finais.json`, `predicoes_jogadores.csv`).
+- **`dashboard/` (ou `web_dashboard/`)**: Aplicação visual futura independente em Ruby on Rails + TailwindCSS (local), dedicada a ler os resultados de `output/` e equipada com um **File Observer** para atualização automática reativa da tela sempre que novos arquivos forem gerados pelo motor.
+
+### 3.1. Performance e Eficiência Numérica
+- Em Ruby, iterações excessivas em loops aninhados podem ser lentas. Utilize operações vetorizadas eficientes em `Array#map`, `Array#zip` e `inject(:+)`.
+- Adicione pequenas constantes ($\epsilon = 10^{-15}$) em cálculos logarítmicos e divisões para prevenir `NaN` e `Infinity`.
+
+### 3.2. Reprodutibilidade
+- Toda inicialização pseudo-aleatória deve aceitar uma semente (`seed`) configurável (ex: `Random.new(42)`).
 
 ---
 
@@ -65,14 +108,13 @@ Toda a dinâmica da rede neural deve ser desenvolvida manualmente:
   ```bash
   ruby -v
   ```
-- **Executar a suíte de testes**:
+- **Executar a suíte de testes do motor MLP**:
   ```bash
-  ruby -Ilib test/test_suite.rb
-  # ou rake test
+  ruby -Imlp_engine/lib mlp_engine/test/test_suite.rb
   ```
 - **Executar pipeline de treinamento**:
   ```bash
-  ruby bin/train.rb
+  ruby mlp_engine/bin/train.rb
   ```
 
 ---
