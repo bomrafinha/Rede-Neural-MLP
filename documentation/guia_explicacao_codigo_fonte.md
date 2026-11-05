@@ -437,7 +437,36 @@ No basquete, avaliar um atleta sem saber sua posição é metodologicamente inco
 
 ---
 
-### 3. Por que Colegas Usaram 24 ou 29 Entradas e Nós Usamos 31?
+### 3. A "Coincidência dos 31": O Dataset Tinha 31 Colunas — Quais São as 5 Não Utilizadas Diretamente?
+
+O arquivo bruto [`dataset.csv`](dataset.csv) possui exatamente **31 colunas no cabeçalho**, e nossa rede neural também possui **31 neurônios na camada de entrada**. Trata-se de uma coincidência numérica decorrente do pipeline de engenharia de dados.
+
+As **5 colunas do CSV original que não entraram** diretamente nas 26 variáveis contínuas são:
+
+| Coluna Original | Tipo no CSV | O que Representa | Por que NÃO entrou nas 26 estatísticas contínuas? | Tratamento no Código |
+| :--- | :---: | :--- | :--- | :--- |
+| **1. `Player`** | Texto | Nome do atleta (ex: *"LeBron James"*) | **Identificador nominal**: incluir nomes faria a rede memorizar os indivíduos em vez de aprender padrões estatísticos de jogo. É preservado exclusivamente como metadado para auditoria e relatórios. | Preservado em [`Cleaner`](../mlp_engine/lib/data/cleaner.rb#L89-L100) e [`Encoder`](../mlp_engine/lib/data/encoder.rb#L81-L90) |
+| **2. `Tm`** | Texto | Sigla do time (ex: *"LAL"*, *"BOS"*, *"TOT"*) | **Metadado de franquia**: o time atual não define a capacidade atlética intrínseca do atleta e muda a cada troca. É utilizado para filtrar transferências (`TOT`) contra *Data Leakage* e mantido como metadado. | Filtrado em [`Cleaner`](../mlp_engine/lib/data/cleaner.rb#L60-L85) |
+| **3. `FG%.1`** | Texto | Aproveitamento com vírgula (ex: `"0,482"`) | **Coluna duplicada espúria**: contém exatamente os mesmos dados da coluna `FG%`, mas com formatação regional brasileira (vírgula decimal). Manter essa coluna geraria multicolinearidade perfeita e redundância. | Descartada em [`Cleaner`](../mlp_engine/lib/data/cleaner.rb#L69-L82) |
+| **4. `Pos`** | Texto | Posição original (ex: *"PG"*, *"SF-SG"*) | **Variável categórica textual**: não pode ser injetada diretamente como número contínuo. Em vez de ser descartada, é expandida via One-Hot Encoding em 5 novas dimensões binárias ortogonais. | Codificada em [`Encoder`](../mlp_engine/lib/data/encoder.rb#L56-L67) |
+| **5. `Performance`** | Texto | Rótulo alvo (*"Good"* ou *"Bad"*) | **Variável Alvo ($y$)**: é o gabarito que a rede deve aprender a prever. Jamais pode estar presente na matriz de entrada ($X$), sob pena de vazamento total de dados (*Data Leakage*). É convertida em `1.0` ou `0.0`. | Binarizada em [`Encoder`](../mlp_engine/lib/data/encoder.rb#L39-L49) |
+
+#### O Fechamento Matemático do Pipeline:
+1. **Colunas originais no CSV**: 31
+2. **Subtração das 5 colunas acima**:
+   $$31 - 5 \ (\text{Player, Tm, FG\%.1, Pos, Performance}) = \mathbf{26 \text{ estatísticas de jogo}}$$
+   *(Age, G, GS, MP, FG, FGA, FG%, 3P, 3PA, 3P%, 2P, 2PA, 2P%, eFG%, FT, FTA, FT%, ORB, DRB, TRB, AST, STL, BLK, TOV, PF, PTS)*.
+3. **Expansão da coluna `Pos` via One-Hot Encoding**:
+   $$\text{Pos} \implies \mathbf{5 \text{ variáveis binárias}} \ (\text{Pos\_PG, Pos\_SG, Pos\_SF, Pos\_PF, Pos\_C})$$
+4. **Vetor de Entrada da Rede Neural**:
+   $$\mathbf{26 \text{ estatísticas contínuas}} + \mathbf{5 \text{ dimensões One-Hot}} = \mathbf{31 \text{ neurônios de entrada}}$$
+
+> [!IMPORTANT]
+> **Ponto-chave para a banca**: Os 31 neurônios de entrada **não são** as 31 colunas brutas do CSV. Houve uma engenharia de atributos deliberada que eliminou ruídos e duplicatas, protegeu o modelo contra vazamento de dados e enriqueceu a capacidade preditiva com a função tática dos jogadores em quadra.
+
+---
+
+### 4. Por que Colegas Usaram 24 ou 29 Entradas e Nós Usamos 31?
 
 O número de neurônios da camada de entrada não é arbitrário; ele é consequência direta do rigor no tratamento dos dados:
 
@@ -449,7 +478,7 @@ O número de neurônios da camada de entrada não é arbitrário; ele é consequ
 
 ---
 
-### 4. Por que a Topologia Piramidal $31 \to 16 \to 8 \to 1$?
+### 5. Por que a Topologia Piramidal $31 \to 16 \to 8 \to 1$?
 
 Adotamos a estratégia consagrada de **Funil Piramidal de Compressão de Atributos** (*Pyramidal Feature Compression*):
 - **Camada Oculta 1 ($31 \to 16$) com ativação ReLU**: Reduz as 31 variáveis para 16 representações latentes fundamentais. A não linearidade da ReLU ($\max(0, z)$) atua como um detector de padrões compostos (ex: grande volume de arremessos aliado a alto percentual de conversão e muitos minutos em quadra), sem sofrer saturação precoce.
@@ -467,7 +496,7 @@ Essa relação (657 parâmetros para 406 exemplos) oferece capacidade suficiente
 
 ---
 
-### 5. Se Tivéssemos Usado $31 \to 16 \to 8 \to 4 \to 1$, Faria Diferença?
+### 6. Se Tivéssemos Usado $31 \to 16 \to 8 \to 4 \to 1$, Faria Diferença?
 
 **Não traria ganho de desempenho e aumentaria a vulnerabilidade do modelo**. Há quatro razões matemáticas e metodológicas para isso:
 
@@ -485,8 +514,8 @@ Essa relação (657 parâmetros para 406 exemplos) oferece capacidade suficiente
 
 ---
 
-### 💬 Como Explicar Isso em 30 Segundos na Apresentação:
+### 7. 💬 Como Explicar Isso em 30 Segundos na Apresentação:
 
-> *"Nossa camada de entrada possui 31 neurônios porque mantivemos as 26 métricas do jogo e fizemos One-Hot Encoding nas 5 posições de quadra a partir da coluna `Pos`, preservando o contexto tático sem impor falsas ordens ordinais. Escolhemos a arquitetura $31 \to 16 \to 8 \to 1$ com compressão piramidal porque seus 657 parâmetros equilibram com exatidão a capacidade de aprendizado e a prevenção de overfitting para as 406 amostras de treino. Pelo Teorema da Aproximação Universal, duas camadas ocultas são suficientes para fronteiras não lineares desse tipo; adicionar uma camada extra (como 4 neurônios) aumentaria o risco de desvanecimento do gradiente sem gerar ganho real de desempenho."*
+> *"Nossa camada de entrada possui 31 neurônios porque mantivemos as 26 métricas de jogo e fizemos One-Hot Encoding nas 5 posições de quadra a partir da coluna `Pos`, preservando o contexto tático sem impor falsas ordens ordinais. Embora o dataset original possua 31 colunas, eliminamos nomes, times, duplicatas e o próprio target para evitar vazamento de dados. Escolhemos a arquitetura $31 \to 16 \to 8 \to 1$ com compressão piramidal porque seus 657 parâmetros equilibram com exatidão a capacidade de aprendizado e a prevenção de overfitting para as 406 amostras de treino. Pelo Teorema da Aproximação Universal, duas camadas ocultas são suficientes para fronteiras não lineares desse tipo; adicionar uma camada extra (como 4 neurônios) aumentaria o risco de desvanecimento do gradiente sem gerar ganho real de desempenho."*
 
 
